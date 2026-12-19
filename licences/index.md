@@ -35,6 +35,6 @@ Les licences des polices, bibliothèques, modèles et données tierces figurent 
 
 ## Texte complet
 
-Vous pouvez consulter ou télécharger [le texte complet de la licence](https://picatlas.fr/download/LICENSE.txt).
+Vous pouvez [consulter le texte complet de la licence](../../download/LICENSE.txt) ou <a href="../../download/LICENSE.txt" download="LICENSE.txt">télécharger LICENSE.txt</a>.
 
 </div>

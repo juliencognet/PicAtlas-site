@@ -1,0 +1,69 @@
+Licence d'utilisation de PicAtlas
+==================================
+
+Copyright (c) 2026 l'auteur de PicAtlas. Tous droits réservés.
+
+1. Objet
+
+   Les présentes conditions autorisent l'installation et l'utilisation de PicAtlas. Elles ne constituent pas la vente
+   du logiciel ni le transfert de ses droits de propriété intellectuelle.
+
+2. Droits accordés
+
+   Sous réserve du respect de l'intégralité des présentes conditions, l'auteur accorde gratuitement une licence
+   personnelle et familiale à l'utilisateur pour :
+
+   a. installer et exécuter PicAtlas sur ses propres appareils ;
+   b. utiliser le logiciel avec ses propres photos.
+
+   Cette licence est limitée à l'usage personnel et familial. Elle n'autorise aucune autre utilisation commerciale.
+   Notamment, aucun droit n'est accordé pour utiliser tout ou partie du code source, des composants, des interfaces,
+   des modèles ou des livrables de PicAtlas, seul ou intégré à un autre produit ou service, dans un cadre commercial.
+
+   Sont notamment des utilisations commerciales l'intégration dans une offre vendue ou louée, l'utilisation pour fournir
+   un service payant, l'utilisation au sein d'une activité professionnelle ou génératrice de revenus, ou toute offre
+   destinée à des clients ou à des tiers.
+
+3. Restrictions
+
+   Sauf autorisation écrite de l'auteur, l'utilisateur ne peut pas :
+
+   a. vendre ou louer PicAtlas ;
+   b. sous-licencier PicAtlas ou accorder à un tiers un droit d'utilisation sur celui-ci ;
+   c. proposer PicAtlas, directement ou indirectement, comme service à des tiers ;
+   d. distribuer une copie modifiée de PicAtlas.
+   e. copier, intégrer, adapter ou réutiliser tout ou partie du code ou des composants de PicAtlas dans un produit,
+      un service ou une activité commerciale.
+
+   Une modification comprend notamment toute modification du logiciel, de ses composants ou de ses fichiers exécutables.
+   Toute violation met fin à la licence.
+
+4. Absence de garantie
+
+   PICATLAS EST FOURNI « EN L'ÉTAT », SANS GARANTIE D'AUCUNE SORTE, EXPRESSE OU IMPLICITE, NOTAMMENT QUANT À SA
+   QUALITÉ MARCHANDABLE, SON ADÉQUATION À UN USAGE PARTICULIER OU SON ABSENCE D'ERREUR. L'utilisateur conserve la
+   responsabilité de sauvegarder ses données et ses photos.
+
+   PICATLAS NE MODIFIE JAMAIS LES PHOTOS ORIGINALES, SAUF :
+
+   a. lorsque l'utilisateur demande une rotation de l'image ; ou
+   b. lorsque l'utilisateur demande une retouche.
+
+   Dans ces cas, une rotation peut modifier uniquement les données d'orientation dans le fichier demandé, et une
+   retouche écrit une nouvelle image JPEG à côté de l'original, sans modifier celui-ci.
+
+   Dans toute la mesure permise par la loi applicable, l'auteur n'est responsable d'aucune perte de données ni
+   d'aucun dommage résultant de l'utilisation ou de l'impossibilité d'utiliser PicAtlas.
+
+5. Composants tiers
+
+   PicAtlas contient des composants libres ou ouverts. Chaque composant reste soumis à sa propre licence. Les licences
+   applicables sont décrites dans le fichier THIRD_PARTY_NOTICES.txt livré avec PicAtlas et sont indépendantes des
+   présentes conditions.
+
+6. Vie privée et services externes
+
+   PicAtlas travaille sur l'ordinateur de l'utilisateur. La documentation décrit les services éventuellement contactés,
+   notamment dans sa page « Confidentialité ». Cette licence ne donne pas à l'auteur, ni aux services tiers, le droit
+   d'accéder à distance aux photos ou aux données personnelles de l'utilisateur en dehors de ce qui est décrit dans cette
+   documentation.

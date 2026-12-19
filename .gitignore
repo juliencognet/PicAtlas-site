@@ -4,4 +4,5 @@ node_modules
 .vitepress/.temp
 revue
 
-public/download
+public/download/*
+!public/download/LICENSE.txt

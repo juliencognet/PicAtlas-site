@@ -35,6 +35,6 @@ The licences for the fonts, libraries, models and third-party data are provided 
 
 ## Complete text
 
-You can view or download [the complete licence text](https://picatlas.fr/download/LICENSE.txt).
+You can [view the complete licence text](../../download/LICENSE.txt) or <a href="../../download/LICENSE.txt" download="LICENSE.txt">download LICENSE.txt</a>.
 
 </div>
