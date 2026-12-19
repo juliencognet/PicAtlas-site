@@ -8,46 +8,17 @@ title: Release notes
 *Release notes are written in French.*
 
 
-## 0.2.2 · 2026-12-19
+## 0.3.0 · 2026-12-19
+
+Première version de PicAtlas.
 
 #### Ajouté
 
-#### Modifié
-
-#### Corrigé
-
-## 0.2.1 · 2026-12-19
-
-#### Ajouté
-
-#### Modifié
-
-#### Corrigé
-
-## 0.2.2 · 2026-12-19
-
-#### Ajouté
-
-#### Modifié
-
-#### Corrigé
-
-## 0.2.0 · 2026-12-19
-
-Première version livrée : applications Windows et Linux, image Docker, module Home Assistant.
-
-#### Ajouté
-
-- Numéro de version affiché (menu ☰, fenêtre « À propos », `python -m app --version`).
+- Lecture de vos dossiers de photos (JPEG et HEIC, disque ou NAS) sans jamais les déplacer ni les modifier.
+- Voyages, sorties et journées à la maison reconnus d'après la date et le lieu, avec étapes, cartes et noms de lieux proposés.
+- Carnets de voyage : globe, fil des jours, photo à photo, diaporama, récits, retouches sans toucher à l'original.
+- Photothèque : recherche par date, lieu, thème, personne ; thèmes et visages reconnus sur votre ordinateur ; cercles de relations.
+- Composer : albums, livres photo et créations graphiques, avec export.
+- Applications Windows (installeur et zip) et Linux (AppImage et archive), images Docker (amd64 et arm64), module Home Assistant.
 - Accès par mot de passe pour le mode serveur (Docker, Home Assistant).
-- Installeur Windows, AppImage Linux, images Docker amd64 et arm64, module Home Assistant.
-- Une seule commande pour tout construire : `packaging\build.ps1`.
-
-#### Modifié
-
-- Lecture des HEIC par `pi-heif` (licence compatible avec une distribution fermée) au lieu de `pillow-heif`.
-- Les réglages livrés ne contiennent plus de dossier personnel.
-
-#### Corrigé
-
-- Tests de lisibilité des titres et du préchauffage de la photothèque indépendants de l'ordre d'exécution.
+- Français et anglais.
