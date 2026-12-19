@@ -1,5 +1,7 @@
 # Publier le site PicAtlas
 
+> Ce document décrit l'édition et la publication du site web. Pour la présentation de PicAtlas, voir le [README principal](README.md).
+
 ## Mettre le site en ligne
 
 1. Envoyer les modifications du site sur la branche `main` :
