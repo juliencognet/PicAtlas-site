@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme';
 import { useData } from 'vitepress';
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import SiteNav from './components/SiteNav.vue';
 import SiteFooter from './components/SiteFooter.vue';
 import S01 from './scenes/S01Ouverture.vue';
@@ -17,6 +17,8 @@ import S09 from './scenes/S09Maison.vue';
 import S10 from './scenes/S10Telecharger.vue';
 const { frontmatter, lang } = useData();
 const kind = computed(() => frontmatter.value.layout);
+// Outil de revue : ?y=<pixels> amène la page à cette hauteur (tableau revue/index.html).
+onMounted(() => { const y = new URLSearchParams(location.search).get('y'); if (y) setTimeout(() => scrollTo(0, +y), 900); });
 </script>
 <template>
   <template v-if="kind === 'vitrine'">
