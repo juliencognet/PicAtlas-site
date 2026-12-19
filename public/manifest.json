@@ -1,7 +1,7 @@
 {
  "name": "PicAtlas",
  "version": "0.2.0",
- "commit": "6aa50f9",
+ "commit": "1c5393e",
  "built": "2026-12-19",
  "signed": false,
  "requirements": {
@@ -12,13 +12,58 @@
  },
  "files": [
   {
+   "name": "PicAtlas-0.2.0-windows-x64.zip",
+   "target": "windows",
+   "os": "windows",
+   "arch": "x64",
+   "kind": "zip",
+   "size": 479970834,
+   "sha256": "33fd1917452f1c3b61133c818cec4706e889aff88e4f862099ae9f2f42c2bd3a"
+  },
+  {
+   "name": "PicAtlas-0.2.0-windows-x64-setup.exe",
+   "target": "windows",
+   "os": "windows",
+   "arch": "x64",
+   "kind": "installer",
+   "size": 396926331,
+   "sha256": "371fa6f664250348778083fbe6d21e1b32404df970f5c2d3a670e3aedd2a03ff"
+  },
+  {
+   "name": "PicAtlas-0.2.0-linux-x86_64.AppImage",
+   "target": "linux",
+   "os": "linux",
+   "arch": "x86_64",
+   "kind": "appimage",
+   "size": 668752376,
+   "sha256": "db7a7ba8ae2b2b8762ec2ad4d913231bc1c841999e09cf70f8028439c15fd769"
+  },
+  {
+   "name": "PicAtlas-0.2.0-linux-x86_64.tar.gz",
+   "target": "linux",
+   "os": "linux",
+   "arch": "x86_64",
+   "kind": "archive",
+   "size": 794469671,
+   "sha256": "180e68ef1876055e45b489f387118f68a6462b0892131f960add43b51520512a"
+  },
+  {
+   "name": "picatlas-0.2.0-docker-amd64.tar",
+   "target": "docker",
+   "os": "linux",
+   "arch": "amd64",
+   "kind": "image",
+   "size": 1754066944,
+   "sha256": "c598f219eab9c631a906b6741df33b3ac0879ca8c117e6af8338a80ce0e947a4"
+  },
+  {
    "name": "picatlas-0.2.0-docker-arm64.tar",
    "target": "docker",
    "os": "linux",
    "arch": "arm64",
    "kind": "image",
-   "size": 1569511936,
-   "sha256": "c65130247f3d14d261c961080853a12ad1506d13a9b14a0845769b19dcd59d0c"
+   "size": 1569515520,
+   "sha256": "5bd0089f8e0ec74e0c4513ba0ff4e3f5261f2a7a2bf428a4df5abd5bfb47632d"
   },
   {
    "name": "picatlas-0.2.0-docker-compose.zip",
@@ -27,7 +72,16 @@
    "arch": "any",
    "kind": "compose",
    "size": 2042,
-   "sha256": "2f08f84fd0e7930eaad8f9223bf5fbc17ccdb07848e73a15d572fb0affe39aed"
+   "sha256": "5a6cf1bb68ca533d955ff2b515cb07be6c22b480feea8a9f0feac35803d490f6"
+  },
+  {
+   "name": "picatlas-0.2.0-homeassistant.zip",
+   "target": "homeassistant",
+   "os": "linux",
+   "arch": "any",
+   "kind": "addon",
+   "size": 116464726,
+   "sha256": "2d31cf020838076072cda89ad31041e6005ed9eca9e935f896c0dd1dd31a2d38"
   }
  ]
 }
