@@ -1,6 +1,7 @@
 // Génère les pages de contenu (FR puis EN) à partir d'un seul tableau. À relancer après toute modification : node scripts/gen-pages.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const out = (rel, text) => { const f = join(root, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text, 'utf8'); };
@@ -133,7 +134,15 @@ const D = [
   ['reference/raccourcis', 'Raccourcis clavier', 'Keyboard shortcuts', 'Au niveau d’une photo : ← → photo, ↑ ↓ étape, Espace diaporama, **Q S D F** (A S D F en QWERTY) les quatre crans, **R** tourner, **M** carte, **G** grandes vignettes, **Échap** retour. Dans les grilles : flèches, Page préc./suiv., Origine, Fin, **+ −** pour la taille.', 'At photo level: ← → photo, ↑ ↓ step, Space slideshow, **Q S D F** (A S D F on QWERTY) the four levels, **R** rotate, **M** map, **G** large thumbnails, **Esc** back. In grids: arrows, Page up/down, Home, End, **+ −** for size.'],
   ['comprendre/decoupage', 'Comment PicAtlas range vos photos', 'How PicAtlas organises your photos', 'PicAtlas part des photos qui ont une position et une date. Il les découpe en **étapes** (un arrêt, une randonnée), puis regroupe les journées loin de chez vous en **voyages**. Les photos sans position sont placées d’après leur date et leur dossier. Rien n’est figé : vous pouvez couper, réunir, renommer, et ces choix survivent à chaque nouveau calcul. Un voyage que vous avez relu n’est plus recoupé.', 'PicAtlas starts from photos that have a position and a date. It splits them into **steps** (a stop, a hike), then groups the days spent away from home into **trips**. Photos with no position are placed from their date and folder. Nothing is frozen: you can cut, merge, rename, and those choices survive every recomputation. A trip you have reviewed is no longer re-cut.'],
 ];
-for (const [slug, tfr, ten, bfr, ben] of D) {
+// Les pages longues vivent en Markdown dans docs-src/<slug>.fr.md et .en.md : elles remplacent le texte court ci-dessus.
+const SRC = fileURLToPath(new URL('../docs-src/', import.meta.url));
+const fromSrc = (slug, lang, fallback) => { const f = `${SRC}${slug}.${lang}.md`; return existsSync(f) ? readFileSync(f, 'utf8').replace(/\r\n/g, '\n').trim() : fallback; };
+for (const extra of [['depannage', 'Dépannage', 'Troubleshooting'], ['installer/espace-disque', 'Espace disque et configuration minimale', 'Disk space and minimum requirements']]) {
+  if (!D.some((d) => d[0] === extra[0])) D.push([extra[0], extra[1], extra[2], '', '']);
+}
+for (let [slug, tfr, ten, bfr, ben] of D) {
+  bfr = fromSrc(slug, 'fr', bfr);
+  ben = fromSrc(slug, 'en', ben).replace(/\]\(\/(?!en\/)/g, '](/en/');
   out(`documentation/${slug === 'index' ? '' : slug + '/'}index.md`, `---\ntitle: ${tfr}\n---\n\n# ${tfr}\n\n${bfr}\n`);
   out(`en/documentation/${slug === 'index' ? '' : slug + '/'}index.md`, `---\ntitle: ${ten}\n---\n\n# ${ten}\n\n${ben}\n`);
 }

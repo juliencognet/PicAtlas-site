@@ -12,6 +12,7 @@ const sidebar = (p: string, fr: boolean) => [
     { text: fr ? 'Premiers pas' : 'First steps', link: p + '/documentation/premiers-pas/' },
   ] },
   { text: fr ? 'Installer' : 'Install', items: [
+    { text: fr ? 'Espace disque et configuration minimale' : 'Disk space and requirements', link: p + '/documentation/installer/espace-disque/' },
     { text: 'Windows', link: p + '/documentation/installer/windows/' },
     { text: 'Linux', link: p + '/documentation/installer/linux/' },
     { text: 'Docker', link: p + '/documentation/installer/docker/' },
@@ -29,6 +30,7 @@ const sidebar = (p: string, fr: boolean) => [
     { text: fr ? 'Options de la ligne de commande' : 'Command-line options', link: p + '/documentation/reference/options/' },
     { text: fr ? 'Raccourcis clavier' : 'Keyboard shortcuts', link: p + '/documentation/reference/raccourcis/' },
   ] },
+  { text: fr ? 'Dépannage' : 'Troubleshooting', link: p + '/documentation/depannage/' },
   { text: fr ? 'Comprendre' : 'Understand', items: [
     { text: fr ? 'Comment PicAtlas range vos photos' : 'How PicAtlas organises your photos', link: p + '/documentation/comprendre/decoupage/' },
     { text: fr ? 'Ce qui reste chez vous' : 'What stays at home', link: p + '/confidentialite/' },
@@ -39,7 +41,7 @@ export default defineConfig({
   title: 'PicAtlas',
   cleanUrls: true,
   lastUpdated: false,
-  srcExclude: ['revue/**', 'README.md'],
+  srcExclude: ['revue/**', 'README.md', 'docs-src/**'],
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico' }],
     ['link', { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/fraunces-latin-wght-normal.woff2', crossorigin: '' }],
