@@ -42,7 +42,7 @@ const fix = (s: string) => { try { return decodeURIComponent(escape(s)); } catch
         <li v-if="!by(t).length" class="none">{{ fr ? 'Pas encore disponible.' : 'Not available yet.' }}</li>
       </ul>
     </section>
-    <p class="note">{{ fr ? 'macOS : pas encore disponible.' : 'macOS: not available yet.' }}</p>
+    
   </div>
 </template>
 <style>
