@@ -8,6 +8,30 @@ title: Release notes
 *Release notes are written in French.*
 
 
+## 0.2.2 · 2026-12-19
+
+#### Ajouté
+
+#### Modifié
+
+#### Corrigé
+
+## 0.2.1 · 2026-12-19
+
+#### Ajouté
+
+#### Modifié
+
+#### Corrigé
+
+## 0.2.2 · 2026-12-19
+
+#### Ajouté
+
+#### Modifié
+
+#### Corrigé
+
 ## 0.2.0 · 2026-12-19
 
 Première version livrée : applications Windows et Linux, image Docker, module Home Assistant.
