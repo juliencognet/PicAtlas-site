@@ -6,3 +6,4 @@ revue
 
 public/download/*
 !public/download/LICENSE.txt
+!public/download/THIRD_PARTY_NOTICES.txt

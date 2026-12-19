@@ -35,6 +35,8 @@ Les licences des polices, bibliothèques, modèles et données tierces figurent 
 
 ## Texte complet
 
-Vous pouvez [consulter le texte complet de la licence](../../download/LICENSE.txt) ou <a href="../../download/LICENSE.txt" download="LICENSE.txt">télécharger LICENSE.txt</a>.
+Vous pouvez [consulter le texte complet de la licence](../download/LICENSE.txt) ou <a href="../download/LICENSE.txt" download="LICENSE.txt">télécharger LICENSE.txt</a>.
+
+Vous pouvez également [consulter les avis des composants tiers](../download/THIRD_PARTY_NOTICES.txt) ou <a href="../download/THIRD_PARTY_NOTICES.txt" download="THIRD_PARTY_NOTICES.txt">télécharger THIRD_PARTY_NOTICES.txt</a>.
 
 </div>

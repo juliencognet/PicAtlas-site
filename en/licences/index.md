@@ -37,4 +37,6 @@ The licences for the fonts, libraries, models and third-party data are provided 
 
 You can [view the complete licence text](../../download/LICENSE.txt) or <a href="../../download/LICENSE.txt" download="LICENSE.txt">download LICENSE.txt</a>.
 
+You can also [view the third-party notices](../../download/THIRD_PARTY_NOTICES.txt) or <a href="../../download/THIRD_PARTY_NOTICES.txt" download="THIRD_PARTY_NOTICES.txt">download THIRD_PARTY_NOTICES.txt</a>.
+
 </div>

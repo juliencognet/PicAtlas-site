@@ -31,6 +31,13 @@ if (fs.existsSync(licenseSource)) {
   console.log('licence : synchronisée depuis packaging/LICENSE.txt');
 }
 
+const thirdPartySource = path.join(repo, 'build', 'THIRD_PARTY_NOTICES.txt');
+if (fs.existsSync(thirdPartySource)) {
+  fs.mkdirSync(licensePublicDir, { recursive: true });
+  fs.copyFileSync(thirdPartySource, path.join(licensePublicDir, 'THIRD_PARTY_NOTICES.txt'));
+  console.log('avis tiers : synchronisés depuis build/THIRD_PARTY_NOTICES.txt');
+}
+
 /** nom de sortie -> fichier source, recadrage facultatif { cx, cy, s } (centre et côté en part de la hauteur) */
 const jobs = [];
 const add = (name, file, crop) => jobs.push({ name, file, crop });
