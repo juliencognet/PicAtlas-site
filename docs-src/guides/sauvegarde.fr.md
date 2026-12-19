@@ -73,7 +73,7 @@ Votre base et vos réglages sont conservés ; PicAtlas migre ses données au pre
 
 - **Windows** : lancez le nouvel installeur.
 - **Linux** : remplacez l’AppImage (ou le dossier de l’archive).
-- **Docker** : chargez la nouvelle image, changez `PICATLAS_VERSION` dans `.env`, puis `docker compose up -d`.
+- **Docker** : changez `PICATLAS_VERSION` dans `.env`, puis lancez `docker compose pull && docker compose up -d`. Avec `PICATLAS_VERSION=latest`, `docker compose pull && docker compose up -d` suffit.
 - **Home Assistant** : mettez à jour le module depuis la boutique.
 
 **Faites une sauvegarde avant.** Une version plus récente peut transformer la base de façon qu’une version plus ancienne ne sache plus la lire : revenir en arrière suppose de restaurer la sauvegarde.

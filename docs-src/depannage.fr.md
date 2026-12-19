@@ -36,14 +36,6 @@ Sans bibliothèque graphique compatible, PicAtlas s’ouvre dans votre navigateu
 
 Regardez `docker compose logs picatlas`. Causes fréquentes : le fichier `secrets/picatlas_password` manque, est vide ou fait moins de 8 caractères ; `PHOTOS_DIR` n’est pas renseigné dans `.env`.
 
-### Podman : « Image picatlas:0.3.0 denied »
-
-Après `podman load`, l’image peut apparaître sous le nom `localhost/picatlas:0.3.0-server-amd64`. Ajoutez le tag attendu par le fichier Compose :
-
-```bash
-podman tag localhost/picatlas:0.3.0-server-amd64 picatlas:0.3.0
-```
-
 ### Docker : la page ne s’ouvre pas depuis un autre appareil
 
 Dans `.env`, `PICATLAS_BIND` doit valoir `0.0.0.0` (et non `127.0.0.1`), puis `docker compose up -d`. Vérifiez aussi le pare-feu de la machine pour le port 8765.

@@ -74,7 +74,7 @@ Your database and settings are kept; PicAtlas migrates its data at the first sta
 
 - **Windows**: run the new installer.
 - **Linux**: replace the AppImage (or archive folder).
-- **Docker**: load the new image, change `PICATLAS_VERSION` in `.env`, then `docker compose up -d`.
+- **Docker**: change `PICATLAS_VERSION` in `.env`, then run `docker compose pull && docker compose up -d`. With `PICATLAS_VERSION=latest`, `docker compose pull && docker compose up -d` is enough.
 - **Home Assistant**: update the add-on from the store.
 
 **Back up first.** A newer version may transform the database so that an older one can no longer read it: going back means restoring the backup.
