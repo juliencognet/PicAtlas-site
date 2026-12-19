@@ -1,6 +1,6 @@
 # PicAtlas
 
-### 🌐 [Visit the website: juliencognet.github.io/PicAtlas-site](https://juliencognet.github.io/PicAtlas-site/)  ·  [⬇️ Download](https://juliencognet.github.io/PicAtlas-site/telecharger/)
+ 🌐 [Visit the website: juliencognet.github.io/PicAtlas-site](https://juliencognet.github.io/PicAtlas-site/)  ·  [⬇️ Download](https://juliencognet.github.io/PicAtlas-site/telecharger/)
 
 **PicAtlas turns your photos into travel journals.** It reads the photo folders you already have (JPEG and HEIC, from multiple devices, on a disk or NAS), groups photos from the same trip by date and location, and turns them into journals: a map, a day-by-day timeline, and stages featuring their best photos.
 
