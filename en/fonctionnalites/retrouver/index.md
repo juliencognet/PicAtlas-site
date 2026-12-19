@@ -13,8 +13,6 @@ By date, place, theme or person: the library is browsed the way you look for thi
 
 <FeatureBlock image="cap-chercher" title="Search" flip>A step name, a place, a folder: search doesn’t need you to remember exactly.</FeatureBlock>
 
-<FeatureBlock image="cap-famille" title="Family & friends">The journals where you find the ones you love, by person, circle, party or year.</FeatureBlock>
+<FeatureBlock image="cap-recherche" title="Find a trip by a place">Type “Cilaos”: the globe finds La Réunion, though you never wrote it.</FeatureBlock>
 
-<FeatureBlock image="cap-carte-cercles" title="Circles of relationships" flip>Close family, friends, colleagues: compose your circles and find their memories.</FeatureBlock>
-
-<NextPage href="/en/fonctionnalites/creer/">Create</NextPage>
+<NextPage href="/en/fonctionnalites/proches/">People</NextPage>

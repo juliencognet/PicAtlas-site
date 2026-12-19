@@ -13,8 +13,6 @@ Par date, par lieu, par thème, par personne : la photothèque se parcourt comme
 
 <FeatureBlock image="cap-chercher" title="Chercher" flip>Un nom d’étape, un lieu, un dossier : la recherche ne demande pas de s’en souvenir exactement.</FeatureBlock>
 
-<FeatureBlock image="cap-famille" title="Famille & amis">Les carnets où l’on retrouve ceux qu’on aime, par personne, par cercle, par fête, par année.</FeatureBlock>
+<FeatureBlock image="cap-recherche" title="Retrouver un voyage par un lieu">Tapez « Cilaos » : le globe retrouve La Réunion, sans que vous l’ayez jamais écrit.</FeatureBlock>
 
-<FeatureBlock image="cap-carte-cercles" title="Des cercles de relations" flip>Famille proche, amis, collègues : composez vos cercles et retrouvez leurs souvenirs.</FeatureBlock>
-
-<NextPage href="/fonctionnalites/creer/">Créer</NextPage>
+<NextPage href="/fonctionnalites/proches/">Proches</NextPage>

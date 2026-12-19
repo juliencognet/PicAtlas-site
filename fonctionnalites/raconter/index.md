@@ -11,7 +11,7 @@ Une carte, un fil des jours, des étapes avec leurs photos : le carnet se lit co
 
 <FeatureBlock image="cap-etapes" title="Les étapes, dans l’ordre">Randonnées, musées, plages : chaque étape a son type, son nom et sa mosaïque de photos.</FeatureBlock>
 
-<FeatureBlock image="cap-photo" title="Photo après photo" flip>La photo, sa place sur la carte et le bandeau de l’étape restent synchronisés.</FeatureBlock>
+<FeatureBlock image="cap-trace-gpx" title="Votre trace GPX, photo après photo" flip>Déposez la trace de votre randonnée : elle s’affiche sur la carte avec sa distance et son dénivelé. Chaque photo retrouve sa place sur le sentier et sur le profil d’altitude.</FeatureBlock>
 
 <FeatureBlock image="cap-crans" title="Trier d’une touche">Favorite, normale, moins intéressante, ignorée : quatre crans, une touche chacun.</FeatureBlock>
 

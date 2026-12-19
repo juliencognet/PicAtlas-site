@@ -63,5 +63,6 @@ const other = computed(() => {
 .snav .burger span{position:absolute;left:8px;right:8px;height:2px;background:currentColor}.snav .burger span:first-child{top:13px}.snav .burger span:last-child{top:21px}
 .snav .sheet{position:fixed;inset:var(--nav-h) 0 0 0;background:var(--night);display:flex;flex-direction:column;gap:24px;padding:40px var(--pad);font:300 40px var(--serif)}
 .snav.light .sheet{background:var(--paper)}
-@media (max-width:760px){.snav .mid,.snav .lang{display:none}.snav .burger{display:block}}
+@media (max-width:980px){.snav .lang{display:none}}
+@media (max-width:860px){.snav .mid,.snav .lang,.snav .dl{display:none}.snav .burger{display:block}}
 </style>

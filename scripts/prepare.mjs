@@ -53,6 +53,9 @@ for (const n of ['02-explorer', '03-albums', '04-recherche', '05-carnet', '06-et
   const f = ['.jpg', '.png'].map((e) => path.join(didact, n + e)).find(fs.existsSync);
   if (f) add(`cap-${n.replace(/^\d+-/, '')}`, f);
 }
+// Captures propres au site (captures/, versionnées) : l'éditeur de livre et le studio photo, en 2400 × 1500
+const propres = path.join(site, 'captures');
+for (const f of fs.readdirSync(propres).filter((x) => x.endsWith('.jpg'))) add(`cap-${f.replace('.jpg', '')}`, path.join(propres, f));
 // Exemples de l'Atelier (jamais de style pop en vitrine)
 for (const f of fs.readdirSync(exemples).filter((x) => x.endsWith('.jpg') && !x.startsWith('pop--'))) add(`atelier-${f.replace('.jpg', '').replace('--', '-')}`, path.join(exemples, f));
 // Livres : doubles pages d'exemple
@@ -117,7 +120,9 @@ if (!fs.existsSync(globeFile)) {
 const creditsCsv = path.join(repo, 'storage', 'exemples_creations', 'credits.csv');
 if (fs.existsSync(creditsCsv)) {
   const rows = fs.readFileSync(creditsCsv, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => l.split(';'));
-  const used = new Set([...PAYSAGES, ...VISAGES.map((v) => v[0].split('_').slice(1).join('_'))]);
+  const used = new Set([...PAYSAGES, ...VISAGES.map((v) => v[0].split('_').slice(1).join('_')), 
+    // portraits des captures « Proches » (captures/proches-*.jpg)
+    '1pLb0DK4_1o', '4uj3iZ5m084', '62wQhEghaw0', '7YVZYZeITc8', 'ATtjo4H4Qng', 'BOHyxqepP9Y', 'DItYlc26zVI', 'DQjWG8NBGWg', 'EZ4TYgXPNWk', 'HH8vCGu3-HQ', 'ILip77SbmOE', 'RgF5n31aaec', 'YGiy_bPfbtM', 'kU0augaldmk', 'lVhZ0aNzCWg', 'ov150m0K7Ag', 'pZel5E94A1g', 'pp76Y6Fq6xw', 'rifCUO-4X8k', 'rriAI0nhcbc', 'vDnEgKl25lQ', 'vhj1DvszLZU', 'wYvCXc-xUTg', 'yi3HZQNjWOY']);
   const list = rows.filter((r) => used.has(r[1])).map((r) => ({ id: r[1], author: r[2] }));
   fs.writeFileSync(path.join(dataDir, 'credits.json'), JSON.stringify(list, null, 1));
   console.log(`crédits : ${list.length}`);

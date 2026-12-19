@@ -32,7 +32,7 @@ Par date, lieu, thème ou personne. Les thèmes (mer, montagne, repas, fêtes…
 
 Albums, livres photo et affiches à partir d'un voyage : choisissez un univers et un nombre de pages, le livre est mis en page, vous gardez la main sur tout.
 
-[![Composer des livres et des créations](public/img/cap-composer-960.webp)](https://juliencognet.github.io/PicAtlas-site/fonctionnalites/creer/)
+[![Composer des livres et des créations](public/img/cap-livre-editeur-960.webp)](https://juliencognet.github.io/PicAtlas-site/fonctionnalites/creer/)
 
 ### Chez vous, vraiment
 
