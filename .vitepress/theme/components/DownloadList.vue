@@ -3,9 +3,11 @@
 import { computed, onMounted, ref } from 'vue';
 import { useData } from 'vitepress';
 import manifest from '../data/manifest.json';
+import dl from '../data/download.json';
 const { lang } = useData();
 const fr = computed(() => !lang.value.startsWith('en'));
 const m = manifest as any;
+const base = (dl as any).base as string;
 const files = m.files as { name: string; target: string; arch: string; kind: string; size: number; sha256: string }[];
 const os = ref('other');
 onMounted(() => { const ua = navigator.userAgent; os.value = /Windows/i.test(ua) ? 'windows' : /Linux/i.test(ua) && !/Android/i.test(ua) ? 'linux' : 'other'; });
@@ -21,7 +23,7 @@ const fix = (s: string) => { try { return decodeURIComponent(escape(s)); } catch
 <template>
   <div class="dl">
     <div v-if="mainFile" class="dl-main">
-      <a class="btn" :href="'/download/' + mainFile.name">{{ fr ? 'Télécharger pour ' : 'Download for ' }}{{ os === 'windows' ? 'Windows' : 'Linux' }}</a>
+      <a class="btn" :href="base + mainFile.name">{{ fr ? 'Télécharger pour ' : 'Download for ' }}{{ os === 'windows' ? 'Windows' : 'Linux' }}</a>
       <p class="note">{{ fr ? 'Version' : 'Version' }} {{ m.version }} · {{ mb(mainFile.size) }} · {{ fr ? 'Gratuit' : 'Free' }}</p>
     </div>
     <p class="warn">{{ fr ? 'PicAtlas n’est pas signé : Windows affichera « Windows a protégé votre ordinateur ». Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Vérifiez l’empreinte SHA-256 ci-dessous si vous voulez être certain du fichier.' : 'PicAtlas is not code-signed: Windows will show “Windows protected your PC”. Click “More info”, then “Run anyway”. Check the SHA-256 checksum below if you want to be sure of the file.' }}</p>
@@ -30,7 +32,7 @@ const fix = (s: string) => { try { return decodeURIComponent(escape(s)); } catch
       <p class="req">{{ fix(req(t)) }} · <a :href="guide(t)">{{ fr ? 'Guide d’installation' : 'Installation guide' }}</a></p>
       <ul>
         <li v-for="f in by(t)" :key="f.name">
-          <a :href="'/download/' + f.name">{{ f.name }}</a><span>{{ KIND[f.kind]?.[fr ? 0 : 1] }} · {{ f.arch }} · {{ mb(f.size) }}</span>
+          <a :href="base + f.name">{{ f.name }}</a><span>{{ KIND[f.kind]?.[fr ? 0 : 1] }} · {{ f.arch }} · {{ mb(f.size) }}</span>
           <details><summary>SHA-256</summary><code>{{ f.sha256 }}</code></details>
         </li>
         <li v-if="!by(t).length" class="none">{{ fr ? 'Pas encore disponible.' : 'Not available yet.' }}</li>

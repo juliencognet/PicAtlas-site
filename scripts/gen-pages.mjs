@@ -1,5 +1,5 @@
 // Génère les pages de contenu (FR puis EN) à partir d'un seul tableau. À relancer après toute modification : node scripts/gen-pages.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
@@ -96,13 +96,19 @@ for (const lang of ['fr', 'en']) {
       `\n## What PicAtlas does not do\n\n- It never modifies, moves or deletes your photos. An edit writes a **new** file next to the original.\n- It sends no statistics and no error reports.\n- Your usual places (home, family) stay in your database and are never published.\n\n## On a home server\n\nServer mode (Docker, Home Assistant) is protected by a built-in password and does not expose itself on the Internet: it is up to you to publish it behind an HTTPS proxy (see the Docker guide).\n`));
 }
 
+// Notes de version : tirées de CHANGELOG.md du dépôt PicAtlas (PICATLAS_REPO), jamais écrites à la main ici.
+function changelog() {
+  const f = join(process.env.PICATLAS_REPO || join(root, '..', 'PicAtlas'), 'CHANGELOG.md');
+  if (!existsSync(f)) return 'Aucun journal des modifications trouvé.\n';
+  return readFileSync(f, 'utf8').split(/\r?\n/).slice(3).join('\n')
+    .replace(/^## \[([^\]]+)\] - (.+)$/gm, '## $1 · $2').replace(/^### /gm, '#### ');
+}
+
 // ---------- Télécharger, notes, licences, crédits ----------
 for (const lang of ['fr', 'en']) {
   const fr = lang === 'fr', pre = fr ? '' : 'en/';
   out(`${pre}telecharger/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Télécharger' : 'Download'}\n---\n\n# ${fr ? 'À vous de partir' : 'Over to you'}\n\n<DownloadList />\n`);
-  out(`${pre}notes-de-version/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Notes de version' : 'Release notes'}\n---\n\n# ${fr ? 'Notes de version' : 'Release notes'}\n\n## 0.2.0\n\n` + (fr ?
-    `Première version diffusée.\n\n- Application de bureau pour Windows et Linux, image Docker (amd64 et arm64), module Home Assistant.\n- Mode serveur avec mot de passe intégré.\n- Carnets, thèmes, visages et cercles de relations, albums, livres photo, atelier graphique.\n- Le décodage des photos HEIC utilise désormais pi-heif.\n` :
-    `First released version.\n\n- Desktop app for Windows and Linux, Docker image (amd64 and arm64), Home Assistant add-on.\n- Server mode with a built-in password.\n- Journals, themes, faces and circles of relationships, albums, photo books, graphic workshop.\n- HEIC decoding now uses pi-heif.\n`));
+  out(`${pre}notes-de-version/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Notes de version' : 'Release notes'}\n---\n\n# ${fr ? 'Notes de version' : 'Release notes'}\n\n${fr ? '' : '*Release notes are written in French.*\n\n'}${changelog()}`);
   out(`${pre}licences/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Licences' : 'Licences'}\n---\n\n# ${fr ? 'Licences' : 'Licences'}\n\n` + (fr ?
     `Les conditions d’utilisation de PicAtlas figurent dans le fichier \`LICENSE.txt\` livré avec chaque version, et les licences des composants libres dans \`THIRD-PARTY-NOTICES\`. Les polices (Fraunces, Inter et celles des livres) sont sous licence OFL. Les fonds de carte viennent d’OpenFreeMap et d’OpenStreetMap, le relief de Copernicus.\n` :
     `The terms of use of PicAtlas are in the \`LICENSE.txt\` file shipped with each release, and the licences of free components in \`THIRD-PARTY-NOTICES\`. Fonts (Fraunces, Inter and those of the books) are under the OFL. Map backgrounds come from OpenFreeMap and OpenStreetMap, relief from Copernicus.\n`));

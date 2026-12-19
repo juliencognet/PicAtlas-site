@@ -120,7 +120,7 @@ let latest = null;
 if (fs.existsSync(dist)) {
   const dirs = fs.readdirSync(dist).filter((d) => fs.existsSync(path.join(dist, d, 'manifest.json')) && !d.endsWith('-dev')).sort();
   const any = fs.readdirSync(dist).filter((d) => fs.existsSync(path.join(dist, d, 'manifest.json'))).sort();
-  latest = dirs.at(-1) || any.at(-1) || null;
+  latest = (process.env.PICATLAS_VERSION && any.includes(process.env.PICATLAS_VERSION)) ? process.env.PICATLAS_VERSION : (dirs.at(-1) || any.at(-1) || null);
 }
 if (latest) {
   const m = JSON.parse(fs.readFileSync(path.join(dist, latest, 'manifest.json'), 'utf8'));

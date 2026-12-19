@@ -5,11 +5,23 @@ title: Notes de version
 
 # Notes de version
 
-## 0.2.0
 
-Première version diffusée.
+## 0.2.0 · 2026-12-19
 
-- Application de bureau pour Windows et Linux, image Docker (amd64 et arm64), module Home Assistant.
-- Mode serveur avec mot de passe intégré.
-- Carnets, thèmes, visages et cercles de relations, albums, livres photo, atelier graphique.
-- Le décodage des photos HEIC utilise désormais pi-heif.
+Première version livrée : applications Windows et Linux, image Docker, module Home Assistant.
+
+#### Ajouté
+
+- Numéro de version affiché (menu ☰, fenêtre « À propos », `python -m app --version`).
+- Accès par mot de passe pour le mode serveur (Docker, Home Assistant).
+- Installeur Windows, AppImage Linux, images Docker amd64 et arm64, module Home Assistant.
+- Une seule commande pour tout construire : `packaging\build.ps1`.
+
+#### Modifié
+
+- Lecture des HEIC par `pi-heif` (licence compatible avec une distribution fermée) au lieu de `pillow-heif`.
+- Les réglages livrés ne contiennent plus de dossier personnel.
+
+#### Corrigé
+
+- Tests de lisibilité des titres et du préchauffage de la photothèque indépendants de l'ordre d'exécution.
