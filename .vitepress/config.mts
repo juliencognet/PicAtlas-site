@@ -45,7 +45,7 @@ export default defineConfig({
   title: 'PicAtlas',
   cleanUrls: true,
   lastUpdated: false,
-  srcExclude: ['revue/**', 'README.md', 'docs-src/**'],
+  srcExclude: ['revue/**', 'README.md', 'README-site.md', 'docs-src/**'],
   head: [
     ['link', { rel: 'icon', href: base + 'favicon.ico' }],
     ['link', { rel: 'preload', as: 'font', type: 'font/woff2', href: base + 'fonts/fraunces-latin-wght-normal.woff2', crossorigin: '' }],
