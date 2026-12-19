@@ -158,14 +158,12 @@ function changelog() {
     .replace(/^## \[([^\]]+)\] - (.+)$/gm, '## $1 · $2').replace(/^### /gm, '#### ');
 }
 
-// ---------- Télécharger, notes, licences, crédits ----------
+// ---------- Télécharger, notes, crédits ----------
 for (const lang of ['fr', 'en']) {
   const fr = lang === 'fr', pre = fr ? '' : 'en/';
   out(`${pre}telecharger/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Télécharger' : 'Download'}\n---\n\n# ${fr ? 'À vous de partir' : 'Over to you'}\n\n<DownloadList />\n`);
   out(`${pre}notes-de-version/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Notes de version' : 'Release notes'}\n---\n\n# ${fr ? 'Notes de version' : 'Release notes'}\n\n${fr ? '' : '*Release notes are written in French.*\n\n'}${changelog()}`);
-  out(`${pre}licences/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Licences' : 'Licences'}\n---\n\n# ${fr ? 'Licences' : 'Licences'}\n\n` + (fr ?
-    `Les conditions d’utilisation de PicAtlas figurent dans le fichier \`LICENSE.txt\` livré avec chaque version, et les licences des composants libres dans \`THIRD-PARTY-NOTICES\`. Les polices (Fraunces, Inter et celles des livres) sont sous licence OFL. Les fonds de carte viennent d’OpenFreeMap et d’OpenStreetMap, le relief de Copernicus.\n` :
-    `The terms of use of PicAtlas are in the \`LICENSE.txt\` file shipped with each release, and the licences of free components in \`THIRD-PARTY-NOTICES\`. Fonts (Fraunces, Inter and those of the books) are under the OFL. Map backgrounds come from OpenFreeMap and OpenStreetMap, relief from Copernicus.\n`));
+  // licences/index.md (FR et EN) s'écrit à la main : ne pas le générer ici, le texte complet serait perdu.
   out(`${pre}credits/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Crédits photo' : 'Photo credits'}\n---\n\n# ${fr ? 'Crédits photo' : 'Photo credits'}\n\n${fr ? 'Les photos de ce site viennent d’Unsplash (licence Unsplash). Merci à leurs auteurs.' : 'The photos on this site come from Unsplash (Unsplash licence). Thanks to their authors.'}\n\n<CreditsList />\n`);
 }
 

@@ -5,6 +5,8 @@ title: Licences
 
 # Licences
 
+<div class="licence-page">
+
 PicAtlas est proposé gratuitement pour une utilisation personnelle et familiale, sur vos propres appareils et avec vos propres photos.
 
 Le logiciel est livré avec un fichier `LICENSE.txt`. Celui-ci précise les droits accordés, les conditions d’utilisation et les garanties.
@@ -34,3 +36,5 @@ Les licences des polices, bibliothèques, modèles et données tierces figurent 
 ## Texte complet
 
 Vous pouvez consulter ou télécharger [le texte complet de la licence](https://picatlas.fr/download/LICENSE.txt).
+
+</div>
