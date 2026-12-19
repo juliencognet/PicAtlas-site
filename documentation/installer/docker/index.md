@@ -27,26 +27,11 @@ Voir [Espace disque et configuration minimale](/documentation/installer/espace-d
 - **4 Go de mémoire** au minimum (6 Go conseillés ; l’analyse des thèmes et des visages en demande).
 - Un dossier qui contient vos photos, lisible par la machine.
 
-## 1. Télécharger
+## 1. Télécharger les fichiers de déploiement
 
-Sur la page [Télécharger](/telecharger/), prenez deux fichiers :
+Sur la page [Télécharger](/telecharger/), prenez **`picatlas-0.3.0-docker-compose.zip`**.
 
-1. l’**image Docker** qui correspond à votre processeur : `picatlas-<version>-docker-amd64.tar` ou `…-arm64.tar` ;
-2. les **fichiers de déploiement** : `picatlas-<version>-docker-compose.zip`.
-
-Copiez-les sur la machine qui fera tourner PicAtlas (avec `scp`, une clé USB, un dossier partagé…).
-
-## 2. Charger l’image
-
-Dans un terminal, dans le dossier des fichiers téléchargés :
-
-```bash
-docker load -i picatlas-0.3.0-docker-amd64.tar
-```
-
-(remplacez le nom par celui de votre fichier). Cela range l’image dans Docker. Vérifiez : `docker images picatlas` doit afficher une ligne avec le numéro de version.
-
-## 3. Préparer le dossier de déploiement
+Décompressez-le sur la machine qui fera tourner PicAtlas, puis placez-vous dans le dossier obtenu :
 
 ```bash
 unzip picatlas-0.3.0-docker-compose.zip -d picatlas
@@ -55,13 +40,30 @@ cp .env.example .env
 mkdir secrets
 ```
 
+## 2. Télécharger l’image depuis Docker Hub
+
+L’image publique est automatiquement choisie selon votre processeur (`amd64` ou `arm64`) :
+
+```bash
+docker compose pull
+```
+
+Vous pouvez aussi utiliser Docker directement :
+
+```bash
+docker pull docker.io/jcognet1979/picatlas:0.3.0
+```
+
+L’image est publiée sous `docker.io/jcognet1979/picatlas`.
+
 ### Le fichier `.env`
 
 Ouvrez `.env` avec un éditeur de texte et réglez :
 
 | Ligne | À mettre |
 |---|---|
-| `PICATLAS_VERSION` | le numéro de version de l’image chargée (celui que montre `docker images picatlas`) |
+| `PICATLAS_IMAGE` | `docker.io/jcognet1979/picatlas` |
+| `PICATLAS_VERSION` | le numéro de version, par exemple `0.3.0`, ou `latest` |
 | `PHOTOS_DIR` | le dossier de vos photos sur cette machine, par exemple `/volume1/photos` ou `/home/moi/Photos` |
 | `PICATLAS_BIND` | `127.0.0.1` pour n’ouvrir PicAtlas que depuis la machine elle-même (cas d’un relais HTTPS, voir plus bas) ; **`0.0.0.0`** pour l’ouvrir depuis les autres appareils de la maison |
 | `PICATLAS_PORT` | le port, `8765` par défaut |
@@ -76,7 +78,7 @@ printf '%s' 'votre-mot-de-passe-ici' > secrets/picatlas_password
 chmod 600 secrets/picatlas_password
 ```
 
-## 4. Démarrer
+## 3. Démarrer
 
 ```bash
 docker compose up -d
@@ -150,7 +152,7 @@ Votre relais doit transmettre les en-têtes `X-Forwarded-For` et `X-Forwarded-Pr
 ## Sauvegarder, mettre à jour, arrêter
 
 - **Données** : tout ce qui compte (base, miniatures, réglages) est dans le volume Docker `picatlas-data`. Voir [Sauvegarder et mettre à jour](/documentation/guides/sauvegarde/).
-- **Mettre à jour** : chargez la nouvelle image (`docker load -i …`), changez `PICATLAS_VERSION` dans `.env`, puis `docker compose up -d`. Les données sont migrées au démarrage.
+- **Mettre à jour** : changez `PICATLAS_VERSION` dans `.env`, puis `docker compose pull && docker compose up -d`. En gardant `latest`, lancez simplement `docker compose pull && docker compose up -d`. Les données sont migrées au démarrage.
 - **Arrêter** : `docker compose down` (les données restent). **Tout effacer** : `docker compose down -v` (supprime aussi le volume des données ; vos photos ne sont jamais touchées).
 - **Changer le mot de passe** : modifiez `secrets/picatlas_password` puis `docker compose restart`.
 

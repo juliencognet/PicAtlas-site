@@ -20,19 +20,9 @@ PicAtlas in Docker is **password-protected, always**: the image refuses to start
 
 See [Disk space and requirements](/en/documentation/installer/espace-disque/). Check with `docker --version` and `docker compose version`.
 
-## 1. Download
+## 1. Download the deployment files
 
-On the [Download](/en/telecharger/) page take two files: the **Docker image** for your processor (`picatlas-<version>-docker-amd64.tar` or `…-arm64.tar`) and the **deployment files** (`picatlas-<version>-docker-compose.zip`). Copy them to the machine that will run PicAtlas.
-
-## 2. Load the image
-
-```bash
-docker load -i picatlas-0.3.0-docker-amd64.tar
-```
-
-(use your file’s name). Check with `docker images picatlas`.
-
-## 3. Prepare the deployment folder
+On the [Download](/en/telecharger/) page take **`picatlas-0.3.0-docker-compose.zip`**. Extract it on the machine that will run PicAtlas.
 
 ```bash
 unzip picatlas-0.3.0-docker-compose.zip -d picatlas
@@ -41,11 +31,28 @@ cp .env.example .env
 mkdir secrets
 ```
 
+## 2. Pull the image from Docker Hub
+
+Docker automatically selects the matching processor image (`amd64` or `arm64`):
+
+```bash
+docker compose pull
+```
+
+You can also pull it directly:
+
+```bash
+docker pull docker.io/jcognet1979/picatlas:0.3.0
+```
+
+The public image is `docker.io/jcognet1979/picatlas`.
+
 Edit `.env`:
 
 | Line | Set to |
 |---|---|
-| `PICATLAS_VERSION` | the version of the loaded image (see `docker images picatlas`) |
+| `PICATLAS_IMAGE` | `docker.io/jcognet1979/picatlas` |
+| `PICATLAS_VERSION` | the version, for example `0.3.0`, or `latest` |
 | `PHOTOS_DIR` | your photos folder on this machine, e.g. `/volume1/photos` |
 | `PICATLAS_BIND` | `127.0.0.1` to open PicAtlas only from the machine itself; **`0.0.0.0`** to open it from other devices at home |
 | `PICATLAS_PORT` | the port, `8765` by default |
@@ -58,7 +65,7 @@ printf '%s' 'your-password-here' > secrets/picatlas_password
 chmod 600 secrets/picatlas_password
 ```
 
-## 4. Start
+## 3. Start
 
 ```bash
 docker compose up -d
@@ -128,7 +135,7 @@ Your proxy must pass `X-Forwarded-For` and `X-Forwarded-Proto: https`. On a Syno
 ## Back up, update, stop
 
 - **Data**: everything that matters is in the Docker volume `picatlas-data`. See [Back up and update](/en/documentation/guides/sauvegarde/).
-- **Update**: load the new image (`docker load -i …`), change `PICATLAS_VERSION` in `.env`, then `docker compose up -d`.
+- **Update**: change `PICATLAS_VERSION` in `.env`, then run `docker compose pull && docker compose up -d`. With `PICATLAS_VERSION=latest`, `docker compose pull && docker compose up -d` is enough.
 - **Stop**: `docker compose down` (data stays). **Erase everything**: `docker compose down -v` (also deletes the data volume; your photos are never touched).
 - **Change the password**: edit `secrets/picatlas_password` then `docker compose restart`.
 

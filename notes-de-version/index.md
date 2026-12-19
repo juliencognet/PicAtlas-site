@@ -6,6 +6,12 @@ title: Notes de version
 # Notes de version
 
 
+## 0.3.1 · 2026-12-19
+
+#### Corrigé
+
+- Linux : la fenêtre s'ouvre sur les distributions plus récentes que Debian 12 et sous WSL ; si elle ne le peut pas, PicAtlas s'ouvre dans le navigateur au lieu de s'arrêter.
+
 ## 0.3.0 · 2026-12-19
 
 Première version de PicAtlas.

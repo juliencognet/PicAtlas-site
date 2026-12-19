@@ -1,7 +1,7 @@
 {
  "name": "PicAtlas",
  "version": "0.3.0",
- "commit": "3407704",
+ "commit": "9963933",
  "built": "2026-12-19",
  "signed": false,
  "requirements": {
@@ -17,44 +17,8 @@
    "os": "windows",
    "arch": "x64",
    "kind": "installer",
-   "size": 396935949,
-   "sha256": "0ea1f8a9dd1fc84f0d9a1fccd4ec7bc00af36d1a1e91285d92340f2f72d58b9b"
-  },
-  {
-   "name": "PicAtlas-0.3.0-linux-x86_64.AppImage",
-   "target": "linux",
-   "os": "linux",
-   "arch": "x86_64",
-   "kind": "appimage",
-   "size": 668748280,
-   "sha256": "4ce9c99286f395a90605629d7f9e8396b1baa350d47dec7484ff4460cfe6b25b"
-  },
-  {
-   "name": "PicAtlas-0.3.0-linux-x86_64.tar.gz",
-   "target": "linux",
-   "os": "linux",
-   "arch": "x86_64",
-   "kind": "archive",
-   "size": 794469210,
-   "sha256": "5323dac77602c1f2c764e5ae727bceebbb4e228884bf3fbed9f77874d75c21b2"
-  },
-  {
-   "name": "picatlas-0.3.0-docker-amd64.tar",
-   "target": "docker",
-   "os": "linux",
-   "arch": "amd64",
-   "kind": "image",
-   "size": 1754078208,
-   "sha256": "b544716ee7ac89e8008beed482ba2acbd22352b7814f5c5c931992b8402ab247"
-  },
-  {
-   "name": "picatlas-0.3.0-docker-arm64.tar",
-   "target": "docker",
-   "os": "linux",
-   "arch": "arm64",
-   "kind": "image",
-   "size": 1569526784,
-   "sha256": "e62046d9164f1ff4dfa91e767ff4d005b2c9dacaa32fe701148b9cf7cea4d8e9"
+   "size": 396944189,
+   "sha256": "af82ece1d57333c706b6cb08dc69d230c4eb6adc0ca0da6f2acdf8da606b33d2"
   },
   {
    "name": "picatlas-0.3.0-docker-compose.zip",
@@ -62,8 +26,8 @@
    "os": "linux",
    "arch": "any",
    "kind": "compose",
-   "size": 3752,
-   "sha256": "4c1a007a840f264f0ad183eb32a2f4ec391e21c0ada8ee1059d80c166782cd11"
+   "size": 3783,
+   "sha256": "2a6e2580b443893d89ddba2c1d9cbdddd37bbb6d338ed957f6267482667ca376"
   },
   {
    "name": "picatlas-0.3.0-homeassistant.zip",
@@ -71,8 +35,8 @@
    "os": "linux",
    "arch": "any",
    "kind": "addon",
-   "size": 116460782,
-   "sha256": "324a1af285292530697ff58c8fd1580fd02e380eb21875ee114cee8754b561a2"
+   "size": 116467118,
+   "sha256": "3bd723d519587a89b810a619f5d674066f91d789175259f4f52c6137b2b60113"
   }
  ]
 }
