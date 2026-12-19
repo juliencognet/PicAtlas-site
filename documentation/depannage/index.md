@@ -24,6 +24,16 @@ L’AppImage a besoin de FUSE. Installez-le (une commande, par distribution : vo
 
 Votre distribution est trop ancienne (par exemple Ubuntu 22.04). Utilisez Debian 12, Ubuntu 24.04 ou plus récent, ou installez PicAtlas avec Docker.
 
+### Linux : « QT cannot be loaded », « libxkbfile.so.1 », ou la fenêtre se ferme aussitôt
+
+C’est un défaut de la **version 0.3.0** sur les distributions récentes (par exemple Ubuntu 24.04) et sous WSL : sa fenêtre ne s’ouvre pas. Il est corrigé dans la version suivante. En attendant, utilisez PicAtlas sans sa fenêtre : ajoutez `server` à la commande, puis ouvrez `http://127.0.0.1:8765` dans votre navigateur.
+
+```bash
+./PicAtlas-*-linux-x86_64.AppImage server
+```
+
+Tout le reste fonctionne de la même façon. Ctrl+C dans le terminal arrête PicAtlas.
+
 ### Linux : rien ne s’affiche, ou seulement le navigateur
 
 Sans bibliothèque graphique compatible, PicAtlas s’ouvre dans votre navigateur à l’adresse `http://127.0.0.1:8765` : c’est normal et complet.
@@ -31,6 +41,14 @@ Sans bibliothèque graphique compatible, PicAtlas s’ouvre dans votre navigateu
 ### Docker : le conteneur s’arrête aussitôt
 
 Regardez `docker compose logs picatlas`. Causes fréquentes : le fichier `secrets/picatlas_password` manque, est vide ou fait moins de 8 caractères ; `PHOTOS_DIR` n’est pas renseigné dans `.env`.
+
+### Podman : « Image picatlas:0.3.0 denied »
+
+Après `podman load`, l’image peut apparaître sous le nom `localhost/picatlas:0.3.0-server-amd64`. Ajoutez le tag attendu par le fichier Compose :
+
+```bash
+podman tag localhost/picatlas:0.3.0-server-amd64 picatlas:0.3.0
+```
 
 ### Docker : la page ne s’ouvre pas depuis un autre appareil
 
