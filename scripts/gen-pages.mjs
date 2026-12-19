@@ -49,12 +49,12 @@ const FEATURES = [
                ['cap-proches-personnes', 'People', 'PicAtlas groups the faces. You give a name once, confirm its suggestions, and find that person in your photos. It all happens on your computer.'],
                ['cap-proches-cercles', 'Circles of relations', 'Your main circle in the centre, the others around it, linked by the people who connect them. Drag a face onto a circle to add it, then find its journals and photos.']] } },
   { slug: 'creer', hero: 'cap-livre-editeur',
-    fr: { t: 'Faire quelque chose de ses photos', lead: 'Albums, livres photo, affiches : à partir d’un voyage, en quelques clics, avec la même précision que le reste.', next: 'Chez vous',
+    fr: { t: 'Faire quelque chose de ses photos', lead: 'Albums, livres photo, affiches : à partir d’un voyage, en quelques clics, avec la même précision que le reste.', next: 'Chez vous', alt: 'Une double page d’un livre photo dans l’éditeur de PicAtlas',
       blocks: [['cap-albums', 'Des albums à vous', 'Choisissez vos plus belles photos, ajoutez des légendes, gardez un album « Mes plus beaux souvenirs ».'],
                ['cap-livre-editeur', 'L’éditeur de livre', 'Choisissez un univers et un nombre de pages : le livre est mis en page. Recadrez, échangez deux photos, changez de disposition ; vous gardez la main sur tout.'],
                ['cap-atelier-editeur', 'Le studio photo', 'Une quarantaine de styles à partir de vos seules photos. Ici le néo-noir : tout passe en noir et blanc, sauf la couleur que vous gardez.'],
                ['cap-activites', 'Des activités à votre mesure', 'Randonnée, via ferrata, ski : activez celles qui comptent et retrouvez-les d’un clic.']] },
-    en: { t: 'Do something with your photos', lead: 'Albums, photo books, posters: from a trip, in a few clicks, with the same care as the rest.', next: 'At your place',
+    en: { t: 'Do something with your photos', lead: 'Albums, photo books, posters: from a trip, in a few clicks, with the same care as the rest.', next: 'At your place', alt: 'A photo book spread in the PicAtlas editor',
       blocks: [['cap-albums', 'Albums of your own', 'Pick your best photos, add captions, keep a “My best memories” album.'],
                ['cap-livre-editeur', 'The book editor', 'Pick a style and a page count: the book is laid out. Crop, swap two photos, change layouts; you keep full control.'],
                ['cap-atelier-editeur', 'The photo studio', 'Around forty styles, made from your own photos only. Here, neo-noir: everything turns black and white except the colour you keep.'],
@@ -79,7 +79,7 @@ for (const lang of ['fr', 'en']) {
     const nx = FEATURES[(i + 1) % FEATURES.length];
     const nextLink = f.slug === 'chez-vous' ? `${base}/telecharger/` : `${base}/fonctionnalites/${nx.slug}/`;
     out(`${pre}fonctionnalites/${f.slug}/index.md`,
-      `---\nlayout: page\ntitle: ${f[lang].t}\n---\n\n# ${f[lang].t}\n\n${f[lang].lead}\n\n<div class="hero-img"><Picture name="${f.hero}" sizes="100vw" alt="" eager /></div>\n\n` +
+      `---\nlayout: page\ntitle: ${f[lang].t}\n---\n\n# ${f[lang].t}\n\n${f[lang].lead}\n\n<div class="hero-img"><Picture name="${f.hero}" sizes="100vw" alt="${f[lang].alt || ''}" eager /></div>\n\n` +
       f[lang].blocks.map((b, k) => feat(b[0], b[1], k % 2 === 1, b[2])).join('\n') +
       `\n<NextPage href="${nextLink}">${f[lang].next}</NextPage>\n`);
   });

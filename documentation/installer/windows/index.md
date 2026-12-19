@@ -22,14 +22,7 @@ Le détail de l’espace occupé (miniatures, base, modèles d’analyse) et com
 - **WebView2** : c’est le composant de Windows qui affiche la fenêtre de PicAtlas. Il est déjà présent sur Windows 11 et sur la plupart des Windows 10 à jour (il vient avec le navigateur Edge). Si PicAtlas s’ouvre sur une fenêtre blanche ou refuse de démarrer, installez-le gratuitement : cherchez « WebView2 Runtime » sur le site de Microsoft.
 - Environ **2 Go de mémoire libre**, et de la place pour vos données (quelques Go de miniatures, selon la taille de votre photothèque).
 
-## Deux façons d’installer
-
-| Fichier | Quand le choisir |
-|---|---|
-| **Installeur** (`PicAtlas-…-setup.exe`) | le plus simple : il installe PicAtlas, ajoute un raccourci dans le menu Démarrer et permet de le désinstaller proprement |
-| **Archive portable** (`PicAtlas-…-windows-x64.zip`) | pour l’essayer sans rien installer, ou le mettre sur une clé USB |
-
-## Avec l’installeur
+## Installer PicAtlas
 
 1. Sur la page [Télécharger](/telecharger/), prenez l’**installeur Windows**.
 2. Double-cliquez sur le fichier téléchargé.
@@ -40,11 +33,6 @@ Le détail de l’espace occupé (miniatures, base, modèles d’analyse) et com
 Pour lancer PicAtlas plus tard : menu Démarrer › **PicAtlas**.
 
 > **Vérifier le fichier (facultatif).** Pour être sûr que le fichier n’a pas été abîmé ou modifié, ouvrez PowerShell dans le dossier de téléchargement et tapez `Get-FileHash .\PicAtlas-*-setup.exe`. Comparez avec l’empreinte SHA-256 affichée sur la page Télécharger.
-
-## Avec l’archive portable
-
-1. Téléchargez le `.zip`, clic droit › **Extraire tout…** dans un dossier de votre choix (par exemple `C:\PicAtlas`).
-2. Ouvrez le dossier extrait et double-cliquez sur **PicAtlas.exe** (même avertissement de Windows que ci-dessus la première fois).
 
 ## Où sont mes données ?
 

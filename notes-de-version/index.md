@@ -17,6 +17,6 @@ Première version de PicAtlas.
 - Carnets de voyage : globe, fil des jours, photo à photo, diaporama, récits, retouches sans toucher à l'original.
 - Photothèque : recherche par date, lieu, thème, personne ; thèmes et visages reconnus sur votre ordinateur ; cercles de relations.
 - Composer : albums, livres photo et créations graphiques, avec export.
-- Applications Windows (installeur et zip) et Linux (AppImage et archive), images Docker (amd64 et arm64), module Home Assistant.
+- Applications Windows (installeur) et Linux (AppImage et archive), images Docker (amd64 et arm64), module Home Assistant.
 - Accès par mot de passe pour le mode serveur (Docker, Home Assistant).
 - Français et anglais.

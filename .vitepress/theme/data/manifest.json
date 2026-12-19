@@ -12,15 +12,6 @@
  },
  "files": [
   {
-   "name": "PicAtlas-0.3.0-windows-x64.zip",
-   "target": "windows",
-   "os": "windows",
-   "arch": "x64",
-   "kind": "zip",
-   "size": 479972683,
-   "sha256": "428f0378d09b0e5d3dc5532e5b42454a4741ba86adc0fec11aa4d77fef2c5440"
-  },
-  {
    "name": "PicAtlas-0.3.0-windows-x64-setup.exe",
    "target": "windows",
    "os": "windows",

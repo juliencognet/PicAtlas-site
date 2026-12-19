@@ -14,7 +14,7 @@ const files = m.files as { name: string; target: string; arch: string; kind: str
 const os = ref('other');
 onMounted(() => { const ua = navigator.userAgent; os.value = /Windows/i.test(ua) ? 'windows' : /Linux/i.test(ua) && !/Android/i.test(ua) ? 'linux' : 'other'; });
 const mb = (n: number) => (n >= 1073741824 ? (n / 1073741824).toFixed(1) + '\u00a0Go' : Math.round(n / 1048576) + '\u00a0Mo');
-const KIND: Record<string, [string, string]> = { installer: ['Installeur', 'Installer'], zip: ['Archive portable', 'Portable archive'], appimage: ['AppImage', 'AppImage'], archive: ['Archive (sans FUSE)', 'Archive (no FUSE)'], image: ['Image', 'Image'], compose: ['Fichiers de déploiement', 'Deployment files'], addon: ['Dépôt du module', 'Add-on repository'] };
+const KIND: Record<string, [string, string]> = { installer: ['Installeur', 'Installer'], appimage: ['AppImage', 'AppImage'], archive: ['Archive (sans FUSE)', 'Archive (no FUSE)'], image: ['Image', 'Image'], compose: ['Fichiers de déploiement', 'Deployment files'], addon: ['Dépôt du module', 'Add-on repository'] };
 const TARGETS = [['windows', 'Windows'], ['linux', 'Linux'], ['docker', 'Docker'], ['homeassistant', 'Home Assistant']];
 const req = (t: string) => m.requirements?.[t] ?? '';
 const by = (t: string) => files.filter((f) => f.target === t);

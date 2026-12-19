@@ -12,14 +12,7 @@ See [Disk space and requirements](/documentation/installer/espace-disque/) for w
 
 You also need **WebView2**, the Windows component that draws PicAtlas’s window. It is already on Windows 11 and most up-to-date Windows 10 (it comes with Edge). If PicAtlas opens a blank window, install “WebView2 Runtime” (free, from Microsoft).
 
-## Two ways to install
-
-| File | When to choose it |
-|---|---|
-| **Installer** (`PicAtlas-…-setup.exe`) | the simplest: installs PicAtlas, adds a Start menu shortcut and can be uninstalled cleanly |
-| **Portable archive** (`PicAtlas-…-windows-x64.zip`) | to try it without installing anything, or run it from a USB stick |
-
-## With the installer
+## Install PicAtlas
 
 1. On the [Download](/telecharger/) page, take the **Windows installer**.
 2. Double-click the downloaded file.
@@ -30,11 +23,6 @@ You also need **WebView2**, the Windows component that draws PicAtlas’s window
 To start it later: Start menu › **PicAtlas**.
 
 > **Check the file (optional).** To be sure the file is intact, open PowerShell in the download folder and type `Get-FileHash .\PicAtlas-*-setup.exe`. Compare with the SHA-256 shown on the Download page.
-
-## With the portable archive
-
-1. Download the `.zip`, right-click › **Extract all…** into a folder of your choice (for example `C:\PicAtlas`).
-2. Open the extracted folder and double-click **PicAtlas.exe** (same Windows warning as above the first time).
 
 ## Where is my data?
 
