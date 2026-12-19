@@ -22,6 +22,15 @@ const didact = process.env.PICATLAS_CAPTURES || path.join(repo, 'front', 'src', 
 const exemples = path.join(repo, 'back', 'app', 'assets', 'creations', 'exemples');
 const composer = path.join(repo, 'front', 'src', 'assets', 'composer');
 
+// Licence distribuée avec le site : copie directe depuis l'arbre source, pour éviter que la vitrine garde une ancienne version.
+const licenseSource = path.join(repo, 'packaging', 'LICENSE.txt');
+const licensePublicDir = path.join(site, 'public', 'download');
+if (fs.existsSync(licenseSource)) {
+  fs.mkdirSync(licensePublicDir, { recursive: true });
+  fs.copyFileSync(licenseSource, path.join(licensePublicDir, 'LICENSE.txt'));
+  console.log('licence : synchronisée depuis packaging/LICENSE.txt');
+}
+
 /** nom de sortie -> fichier source, recadrage facultatif { cx, cy, s } (centre et côté en part de la hauteur) */
 const jobs = [];
 const add = (name, file, crop) => jobs.push({ name, file, crop });
