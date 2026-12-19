@@ -1,0 +1,17 @@
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --night:#0d1016;--night-2:#14161b;--paper:#f7f2e8;--card:#fffdf8;
+  --ink:#201c16;--ink-2:#5c5448;--ink-3:#786f61;
+  --glow:#ffb98f;--accent:#b4502b;
+  --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,80px);--nav-h:56px;--ease:cubic-bezier(.2,.7,.2,1);
+  --cc-family:#a9c06a;--cc-friends:#8fb4da;--cc-colleagues:#cf9ddd;
+  /* documentation : couleurs de VitePress alignées sur celles de l'application */
+  --vp-font-family-base:var(--sans);--vp-font-family-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --vp-c-brand-1:var(--accent);--vp-c-brand-2:#a04624;--vp-c-brand-3:var(--accent);--vp-c-brand-soft:rgb(180 80 43/.14);
+}
+.dark{--vp-c-brand-1:var(--glow);--vp-c-brand-2:#ffc9a8;--vp-c-brand-3:var(--glow);--vp-c-brand-soft:rgb(255 185 143/.16);
+  --vp-c-bg:#0d1016;--vp-c-bg-alt:#14161b;--vp-c-bg-soft:#14161b}
+:root:not(.dark){--vp-c-bg:#f7f2e8;--vp-c-bg-alt:#efe8da;--vp-c-bg-soft:#efe8da;--vp-c-text-1:#201c16;--vp-c-text-2:#5c5448}

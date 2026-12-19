@@ -1,0 +1,33 @@
+{
+ "name": "PicAtlas",
+ "version": "0.2.0",
+ "commit": "6aa50f9",
+ "built": "2026-12-19",
+ "signed": false,
+ "requirements": {
+  "windows": "Windows 10 ou 11, 64 bits ; WebView2 (présent sur Windows 11)",
+  "linux": "Linux 64 bits récent (glibc 2.36 ou plus), un bureau avec FUSE pour l'AppImage",
+  "docker": "Docker 24 ou plus (amd64 ou arm64), 4 Go de mémoire",
+  "homeassistant": "Home Assistant OS, Raspberry Pi 4 ou 5 (aarch64) ou PC (amd64), 4 Go de mémoire"
+ },
+ "files": [
+  {
+   "name": "picatlas-0.2.0-docker-arm64.tar",
+   "target": "docker",
+   "os": "linux",
+   "arch": "arm64",
+   "kind": "image",
+   "size": 1569511936,
+   "sha256": "c65130247f3d14d261c961080853a12ad1506d13a9b14a0845769b19dcd59d0c"
+  },
+  {
+   "name": "picatlas-0.2.0-docker-compose.zip",
+   "target": "docker",
+   "os": "linux",
+   "arch": "any",
+   "kind": "compose",
+   "size": 2042,
+   "sha256": "2f08f84fd0e7930eaad8f9223bf5fbc17ccdb07848e73a15d572fb0affe39aed"
+  }
+ ]
+}

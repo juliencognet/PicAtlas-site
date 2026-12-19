@@ -1,0 +1,4 @@
+---
+layout: vitrine
+title: PicAtlas
+---

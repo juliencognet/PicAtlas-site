@@ -1,0 +1,36 @@
+<script setup lang="ts">
+import DefaultTheme from 'vitepress/theme';
+import { useData } from 'vitepress';
+import { computed } from 'vue';
+import SiteNav from './components/SiteNav.vue';
+import SiteFooter from './components/SiteFooter.vue';
+import S01 from './scenes/S01Ouverture.vue';
+import S02 from './scenes/S02Vrac.vue';
+import S03 from './scenes/S03Albums.vue';
+import S04 from './scenes/S04Carnet.vue';
+import S05 from './scenes/S05Proches.vue';
+import S06 from './scenes/S06Retrouver.vue';
+import S07 from './scenes/S07Livres.vue';
+import S08 from './scenes/S08Atelier.vue';
+import S08b from './scenes/S08bVisite.vue';
+import S09 from './scenes/S09Maison.vue';
+import S10 from './scenes/S10Telecharger.vue';
+const { frontmatter, lang } = useData();
+const kind = computed(() => frontmatter.value.layout);
+</script>
+<template>
+  <template v-if="kind === 'vitrine'">
+    <a class="sr" href="#main">Contenu</a>
+    <SiteNav transparent-top />
+    <main id="main" class="vitrine">
+      <S01 /><S02 /><S03 /><S04 /><S05 /><S06 /><S07 /><S08 /><S08b /><S09 /><S10 />
+    </main>
+    <SiteFooter />
+  </template>
+  <template v-else-if="kind === 'page'">
+    <SiteNav light />
+    <main class="page" :lang="lang"><Content /></main>
+    <SiteFooter />
+  </template>
+  <DefaultTheme.Layout v-else />
+</template>
