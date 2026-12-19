@@ -35,7 +35,7 @@ Copiez-les sur la machine qui fera tourner PicAtlas (avec `scp`, une clé USB, u
 Dans un terminal, dans le dossier des fichiers téléchargés :
 
 ```bash
-docker load -i picatlas-0.2.0-docker-amd64.tar
+docker load -i picatlas-0.3.0-docker-amd64.tar
 ```
 
 (remplacez le nom par celui de votre fichier). Cela range l’image dans Docker. Vérifiez : `docker images picatlas` doit afficher une ligne avec le numéro de version.
@@ -43,7 +43,7 @@ docker load -i picatlas-0.2.0-docker-amd64.tar
 ## 3. Préparer le dossier de déploiement
 
 ```bash
-unzip picatlas-0.2.0-docker-compose.zip -d picatlas
+unzip picatlas-0.3.0-docker-compose.zip -d picatlas
 cd picatlas
 cp .env.example .env
 mkdir secrets

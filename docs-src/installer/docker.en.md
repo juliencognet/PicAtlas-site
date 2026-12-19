@@ -21,7 +21,7 @@ On the [Download](/telecharger/) page take two files: the **Docker image** for y
 ## 2. Load the image
 
 ```bash
-docker load -i picatlas-0.2.0-docker-amd64.tar
+docker load -i picatlas-0.3.0-docker-amd64.tar
 ```
 
 (use your file’s name). Check with `docker images picatlas`.
@@ -29,7 +29,7 @@ docker load -i picatlas-0.2.0-docker-amd64.tar
 ## 3. Prepare the deployment folder
 
 ```bash
-unzip picatlas-0.2.0-docker-compose.zip -d picatlas
+unzip picatlas-0.3.0-docker-compose.zip -d picatlas
 cd picatlas
 cp .env.example .env
 mkdir secrets
