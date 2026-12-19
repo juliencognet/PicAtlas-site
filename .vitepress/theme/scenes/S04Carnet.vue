@@ -9,11 +9,21 @@ const { T } = useLang();
 // plan : capture, zoom, centre du cadrage (en part de l'image), début et fin (p)
 const PLANS = [
   { cap: 'cap-carnet', s: 1, fx: .5, fy: .5, a: .14, b: .32 },
-  { cap: 'cap-carnet', s: 1.8, fx: .76, fy: .45, a: .32, b: .52 },
-  { cap: 'cap-etapes', s: 1.5, fx: .30, fy: .62, a: .52, b: .72 },
+  { cap: 'cap-carnet', s: 1.9, fx: .27, fy: .40, a: .32, b: .52 },   // le panneau de gauche : le voyage, ses jours, ses temps forts (jamais la carte, trop chargée)
+  { cap: 'cap-etapes', s: 1.12, fx: .5, fy: .55, a: .52, b: .72 },   // une étape, et sa bulle seule allumée sur la carte
   { cap: 'cap-photo', s: 1, fx: .5, fy: .5, a: .72, b: .88 },
 ];
 const CAPS = ['cap-carnet', 'cap-etapes', 'cap-photo'];
+const ease = (t: number) => t * t * (3 - 2 * t);
+// trajectoire de la caméra : plan large, zoom sur le panneau, retour au large pendant le fondu, zoom sur l'étape, retour, photo
+const KEYS = [
+  { p: 0, s: 1, fx: .5, fy: .5 }, { p: 0.30, s: 1, fx: .5, fy: .5 },
+  { p: 0.42, s: 1.9, fx: .27, fy: .40 }, { p: 0.52, s: 1.9, fx: .27, fy: .40 },
+  { p: 0.64, s: 1, fx: .5, fy: .5 }, { p: 0.68, s: 1, fx: .5, fy: .5 },
+  { p: 0.76, s: 1.12, fx: .5, fy: .55 }, { p: 0.80, s: 1.12, fx: .5, fy: .55 },
+  { p: 0.88, s: 1, fx: .5, fy: .5 }, { p: 1, s: 1, fx: .5, fy: .5 },
+];
+const CAPW = [[0.15, 0.28], [0.43, 0.50], [0.69, 0.78], [0.86, 0.9]];   // fenêtres d'affichage des quatre légendes
 const imgs = ref<HTMLElement[]>([]); const win = ref<HTMLElement>(); const title = ref<HTMLElement>(); const caps = ref<HTMLElement[]>([]); const out = ref<HTMLElement>(); const out2 = ref<HTMLElement>();
 let ww = 0, wh = 0, wl = 0, wt = 0, vw = 0, vh = 0;
 function measure() { vw = innerWidth; vh = innerHeight; ww = Math.min(1240, vw * (vw < 760 ? 1 : 0.78)); wh = ww * (vw < 760 ? 1.25 : 0.625); wl = (vw - ww) / 2; wt = Math.max(24, (vh - wh) / 2 - 20); }
@@ -28,24 +38,18 @@ function apply(p: number) {
   title.value!.style.opacity = String(1 - seg(p, 0.1, 0.16)); title.value!.style.transform = `translateY(${-seg(p, 0.08, 0.2) * 40}vh)`;
   const enter = seg(p, 0.0, 0.14);
   win.value!.style.transform = `translateY(${(1 - enter) * 100}vh)`;
-  // caméra : interpolation entre plans consécutifs (60 % à l'arrêt, le reste en mouvement)
-  let cur = PLANS[0]; let idx = 0;
-  for (let i = 0; i < PLANS.length; i++) if (p >= PLANS[i].a) { cur = PLANS[i]; idx = i; }
-  const next = PLANS[idx + 1];
-  const mv = next ? seg(p, cur.b - (cur.b - cur.a) * 0.4, cur.b) : 0;
-  const A = cam(cur, idx);
-  const B = next && next.cap === cur.cap ? cam(next, idx + 1) : A;
-  const ss = lerp(A.s, B.s, mv), tx = lerp(A.tx, B.tx, mv), ty = lerp(A.ty, B.ty, mv);
-  // fondus entre captures : au moment où les cadrages coïncident (zoom 1)
-  const show = (name: string) => {
-    if (idx >= 3) return name === 'cap-photo' ? 1 : 0;
-    if (name === cur.cap) return next && next.cap !== cur.cap ? 1 - seg(p, cur.b - 0.01, cur.b + 0.02) : 1;
-    if (next && name === next.cap) return seg(p, cur.b - 0.01, cur.b + 0.02);
-    return 0;
-  };
-  CAPS.forEach((c, k) => { const el = imgs.value[k]; if (!el) return; el.style.opacity = String(show(c)); const z = c === (next && next.cap !== cur.cap ? next.cap : cur.cap) && c !== cur.cap ? 1 : 1; void z;
-    el.style.transform = c === cur.cap || idx >= 3 ? `translate(${tx}px,${ty}px) scale(${ss})` : 'none'; });
-  caps.value.forEach((el, k) => { if (el) el.style.opacity = String(k === idx && p > 0.14 && p < 0.9 ? Math.min(seg(p, PLANS[k].a, PLANS[k].a + 0.04), 1 - seg(p, PLANS[k].b, PLANS[k].b + 0.02) * (k === 3 ? 0 : 1)) : 0); });
+  // caméra continue : une seule trajectoire, adoucie, appliquée à toutes les captures (jamais de saut de cadrage)
+  let ki = 0;
+  for (let i = 0; i < KEYS.length - 1; i++) if (p >= KEYS[i].p) ki = i;
+  const k0 = KEYS[ki], k1 = KEYS[Math.min(ki + 1, KEYS.length - 1)];
+  const m = ease(seg(p, k0.p, k1.p));
+  const C = cam({ s: lerp(k0.s, k1.s, m), fx: lerp(k0.fx, k1.fx, m), fy: lerp(k0.fy, k1.fy, m) } as typeof PLANS[number], 0);
+  const f1 = ease(seg(p, 0.54, 0.66)), f2 = ease(seg(p, 0.78, 0.88));
+  const ops = [f1 < 1 ? 1 : 0, f2 < 1 ? f1 : 0, f2];   // la capture du dessous reste pleine jusqu'à ce que celle du dessus la recouvre
+  CAPS.forEach((c, k) => { const el = imgs.value[k]; if (!el) return; el.style.opacity = String(ops[k]);
+    el.style.transform = `translate(${C.tx}px,${C.ty}px) scale(${C.s})`; });
+  caps.value.forEach((el, k) => { if (!el) return; const [a, b] = CAPW[k];
+    el.style.opacity = String(Math.min(ease(seg(p, a, a + 0.05)), 1 - ease(seg(p, b, b + 0.04)))); });
   // fin : la photo sort de la fenêtre et remplit l'écran
   const o = seg(p, 0.88, 1);
   const lay = out.value!;
@@ -61,7 +65,7 @@ onMounted(async () => { await nextTick(); measure(); apply(reduced() ? 1 : 0); a
 onBeforeUnmount(() => removeEventListener('resize', measure));
 </script>
 <template>
-  <SceneFrame light :h="4.2" :h-phone="3.2" @progress="apply">
+  <SceneFrame light :h="5" :h-phone="4" @progress="apply">
     <div ref="title" class="s4-title">
       <h2 class="t-scene" v-html="T.s4.title" />
       <p class="lede">{{ T.s4.lede }}</p>

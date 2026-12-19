@@ -15,4 +15,4 @@ Sur votre ordinateur, sur un petit serveur à la maison ou sur un Raspberry Pi. 
 
 <FeatureBlock image="cap-detection" title="Tout se règle">Lieux habituels, seuils, activités, langue : tout est dans l’application.</FeatureBlock>
 
-<a class="next-page" href="/telecharger/">Télécharger</a>
+<NextPage href="/telecharger/">Télécharger</NextPage>

@@ -72,7 +72,7 @@ for (const lang of ['fr', 'en']) {
     out(`${pre}fonctionnalites/${f.slug}/index.md`,
       `---\nlayout: page\ntitle: ${f[lang].t}\n---\n\n# ${f[lang].t}\n\n${f[lang].lead}\n\n<div class="hero-img"><Picture name="${f.hero}" sizes="100vw" alt="" eager /></div>\n\n` +
       f[lang].blocks.map((b, k) => feat(b[0], b[1], k % 2 === 1, b[2])).join('\n') +
-      `\n<a class="next-page" href="${nextLink}">${f[lang].next}</a>\n`);
+      `\n<NextPage href="${nextLink}">${f[lang].next}</NextPage>\n`);
   });
 }
 
@@ -87,14 +87,58 @@ const PRIV = [
   ['Modèles d’analyse (thèmes, visages)', 'huggingface.co', 'Le téléchargement d’un fichier de modèle. L’analyse se fait ensuite sur votre ordinateur.', 'À l’activation de l’analyse', 'Analysis models (themes, faces)', 'Downloading a model file. The analysis then runs on your computer.', 'When analysis is switched on'],
   ['Météo (désactivée par défaut)', 'archive-api.open-meteo.com', 'Une date et une position arrondie à 0,1°.', 'Seulement si vous l’activez (--meteo)', 'Weather (off by default)', 'A date and a position rounded to 0.1°.', 'Only if you switch it on (--meteo)'],
 ];
+const PRIV_TXT = {
+  fr: {
+    title: 'Confidentialité', h1: 'Vos photos ne quittent pas la <em>maison</em>',
+    intro: 'PicAtlas n’a ni stockage dans le nuage, ni suivi, ni publicité, et aucun compte n’est nécessaire pour l’utiliser. Vos photos, vos visages et vos lieux restent sur votre machine. Voici, d’un coup d’œil, ce qui reste chez vous, ce que le logiciel télécharge, et la seule chose qui puisse partir.',
+    cards: [
+      ['Chez vous', 'Vos photos, vos visages, vos positions et la base de PicAtlas restent sur votre PC, votre serveur ou votre Raspberry Pi. L’analyse des visages et des thèmes se fait aussi sur place. Vos photos ne sont jamais déplacées ni modifiées.'],
+      ['On télécharge', 'Pour dessiner les cartes et nommer les lieux, PicAtlas va chercher des données publiques et libres, toujours en https : fonds de carte, communes et parcs, relief, modèles d’analyse. Aucune requête ne contient une photo ou un visage ; la météo, désactivée par défaut, est la seule à envoyer une position arrondie.'],
+      ['Votre décision', 'Une seule chose peut partir : quand vous commandez un livre imprimé, son PDF et la commande sont envoyés en https à notre imprimeur partenaire. Cela demandera de créer un compte sur notre service et de payer, mais seulement pour commander : jamais pour utiliser PicAtlas. Cette commande n’est pas encore ouverte.'],
+    ],
+    h2a: 'Selon votre installation',
+    modes: ['**Sur votre PC** (application Windows) : tout est local, sans mot de passe.',
+      '**Sur un serveur** (Docker) : un mot de passe intégré est obligatoire, et le serveur ne s’expose pas tout seul sur Internet.',
+      '**Sur un Raspberry Pi** (Home Assistant) : réservé au réseau de la maison, mot de passe facultatif.'],
+    modesEnd: 'Publier un serveur sur Internet reste votre décision, derrière un relais HTTPS (voir le guide Docker).',
+    h2b: 'Ce que PicAtlas ne fait pas',
+    nots: ['Il ne modifie, ne déplace et ne supprime jamais vos photos. Une retouche écrit un **nouveau** fichier à côté de l’original.', 'Il n’envoie ni statistiques, ni rapports d’erreur.', 'Vos lieux habituels (domicile, famille) restent dans votre base et ne sont jamais publiés.'],
+    h2c: 'Le détail, service par service',
+    sum: 'Voir les 8 services que le logiciel contacte (relevés dans son code)',
+    head: ['Pourquoi', 'Adresse', 'Ce qui part', 'Quand'],
+    order: ['Commande d’un livre imprimé (pas encore ouverte)', 'Quand elle ouvrira, la commande enverra en https à notre imprimeur partenaire : le PDF du livre, qui contient les photos que vous avez choisies pour ce livre et elles seules, ainsi que les informations nécessaires à la livraison et au paiement. Rien n’est envoyé avant que vous ne confirmiez la commande.'],
+  },
+  en: {
+    title: 'Privacy', h1: 'Your photos never leave <em>home</em>',
+    intro: 'PicAtlas has no cloud storage, no tracking and no ads, and no account is needed to use it. Your photos, faces and places stay on your machine. Here, at a glance, is what stays home, what the software downloads, and the only thing that can leave.',
+    cards: [
+      ['At home', 'Your photos, faces, positions and the PicAtlas database stay on your PC, your server or your Raspberry Pi. Face and theme analysis also runs there. Your photos are never moved or modified.'],
+      ['We download', 'To draw maps and name places, PicAtlas fetches public, open data, always over https: map backgrounds, communes and parks, relief, analysis models. No request contains a photo or a face; weather, off by default, is the only one that sends a rounded position.'],
+      ['Your decision', 'Only one thing can leave: when you order a printed book, its PDF and the order are sent over https to our partner printer. Ordering will require an account on our service and a payment, but only to order: never to use PicAtlas. Ordering is not open yet.'],
+    ],
+    h2a: 'Depending on your installation',
+    modes: ['**On your PC** (Windows app): everything is local, no password.',
+      '**On a server** (Docker): a built-in password is required, and the server does not expose itself on the Internet.',
+      '**On a Raspberry Pi** (Home Assistant): meant for your home network, password optional.'],
+    modesEnd: 'Publishing a server on the Internet remains your decision, behind an HTTPS proxy (see the Docker guide).',
+    h2b: 'What PicAtlas does not do',
+    nots: ['It never modifies, moves or deletes your photos. An edit writes a **new** file next to the original.', 'It sends no statistics and no error reports.', 'Your usual places (home, family) stay in your database and are never published.'],
+    h2c: 'The detail, service by service',
+    sum: 'See the 8 services the software contacts (taken from its code)',
+    head: ['Why', 'Address', 'What leaves', 'When'],
+    order: ['Ordering a printed book (not open yet)', 'When it opens, the order will send over https to our partner printer: the book PDF, which contains the photos you chose for that book and only those, plus the information needed for delivery and payment. Nothing is sent before you confirm the order.'],
+  },
+};
 for (const lang of ['fr', 'en']) {
   const fr = lang === 'fr';
+  const P = PRIV_TXT[lang];
   const rows = PRIV.map((r) => (fr ? `| ${r[0]} | \`${r[1]}\` | ${r[2]} | ${r[3]} |` : `| ${r[4]} | \`${r[1]}\` | ${r[5]} | ${r[6]} |`)).join('\n');
-  out(`${fr ? '' : 'en/'}confidentialite/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Confidentialité' : 'Privacy'}\n---\n\n# ${fr ? 'Vos photos ne quittent pas la maison' : 'Your photos never leave home'}\n\n` +
-    (fr ? `PicAtlas n’a ni compte, ni nuage, ni suivi, ni publicité. Aucune photo, aucune miniature, aucune position de photo, aucun visage ne part sur Internet. Voici, sans rien omettre, **tous** les services que le logiciel contacte, relevés dans son code.\n\n| Pourquoi | Adresse | Ce qui part | Quand |\n|---|---|---|---|\n` :
-      `PicAtlas has no account, no cloud, no tracking and no ads. No photo, thumbnail, photo position or face ever goes online. Below, nothing omitted, are **all** the services the software contacts, taken from its code.\n\n| Why | Address | What leaves | When |\n|---|---|---|---|\n`) + rows +
-    (fr ? `\n## Ce que PicAtlas ne fait pas\n\n- Il ne modifie, ne déplace et ne supprime jamais vos photos. Une retouche écrit un **nouveau** fichier à côté de l’original.\n- Il n’envoie ni statistiques, ni rapports d’erreur.\n- Vos lieux habituels (domicile, famille) restent dans votre base et ne sont jamais publiés.\n\n## Sur un serveur à la maison\n\nLe mode serveur (Docker, Home Assistant) est protégé par un mot de passe intégré et ne s’expose pas tout seul sur Internet : à vous de décider si vous le publiez, derrière un relais HTTPS (voir le guide Docker).\n` :
-      `\n## What PicAtlas does not do\n\n- It never modifies, moves or deletes your photos. An edit writes a **new** file next to the original.\n- It sends no statistics and no error reports.\n- Your usual places (home, family) stay in your database and are never published.\n\n## On a home server\n\nServer mode (Docker, Home Assistant) is protected by a built-in password and does not expose itself on the Internet: it is up to you to publish it behind an HTTPS proxy (see the Docker guide).\n`));
+  const cards = P.cards.map((c) => `<div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('\n');
+  out(`${fr ? '' : 'en/'}confidentialite/index.md`,
+    `---\nlayout: page\ntitle: ${P.title}\n---\n\n<div class="priv">\n\n# ${P.h1}\n\n${P.intro}\n\n<PrivacySchema lang="${lang}" />\n\n<div class="priv-3">\n${cards}\n</div>\n\n` +
+    `## ${P.h2a}\n\n${P.modes.map((m) => `- ${m}`).join('\n')}\n\n${P.modesEnd}\n\n` +
+    `## ${P.h2b}\n\n${P.nots.map((m) => `- ${m}`).join('\n')}\n\n` +
+    `## ${P.h2c}\n\n<details class="priv-det">\n<summary>${P.sum}</summary>\n\n| ${P.head.join(' | ')} |\n|---|---|---|---|\n${rows}\n\n**${P.order[0]}.** ${P.order[1]}\n\n</details>\n\n</div>\n`);
 }
 
 // Notes de version : tirées de CHANGELOG.md du dépôt PicAtlas (PICATLAS_REPO), jamais écrites à la main ici.

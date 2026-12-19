@@ -15,4 +15,4 @@ PicAtlas reads the date and place of every photo, groups those of a same trip an
 
 <FeatureBlock image="cap-detection" title="Grouping you can tune">Detection thresholds are set from the app, with a preview of what would change before you apply.</FeatureBlock>
 
-<a class="next-page" href="/en/fonctionnalites/raconter/">Tell the story</a>
+<NextPage href="/en/fonctionnalites/raconter/">Tell the story</NextPage>

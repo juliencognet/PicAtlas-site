@@ -14,8 +14,9 @@ import S07 from './scenes/S07Livres.vue';
 import S08 from './scenes/S08Atelier.vue';
 import S08b from './scenes/S08bVisite.vue';
 import S09 from './scenes/S09Maison.vue';
+import S09b from './scenes/S09bPourquoi.vue';
 import S10 from './scenes/S10Telecharger.vue';
-const { frontmatter, lang } = useData();
+const { frontmatter, lang, isDark } = useData();
 const kind = computed(() => frontmatter.value.layout);
 // Outil de revue : ?y=<pixels> amène la page à cette hauteur (tableau revue/index.html).
 onMounted(() => { const y = new URLSearchParams(location.search).get('y'); if (y) setTimeout(() => scrollTo(0, +y), 900); });
@@ -25,7 +26,7 @@ onMounted(() => { const y = new URLSearchParams(location.search).get('y'); if (y
     <a class="sr" href="#main">Contenu</a>
     <SiteNav transparent-top />
     <main id="main" class="vitrine">
-      <S01 /><S02 /><S03 /><S04 /><S05 /><S06 /><S07 /><S08 /><S08b /><S09 /><S10 />
+      <S01 /><S02 /><S03 /><S04 /><S05 /><S06 /><S07 /><S08 /><S08b /><S09 /><S09b /><S10 />
     </main>
     <SiteFooter />
   </template>
@@ -34,5 +35,8 @@ onMounted(() => { const y = new URLSearchParams(location.search).get('y'); if (y
     <main class="page" :lang="lang"><Content /></main>
     <SiteFooter />
   </template>
-  <DefaultTheme.Layout v-else />
+  <template v-else>
+    <SiteNav :light="!isDark" />
+    <DefaultTheme.Layout />
+  </template>
 </template>

@@ -17,4 +17,4 @@ Par date, par lieu, par thème, par personne : la photothèque se parcourt comme
 
 <FeatureBlock image="cap-carte-cercles" title="Des cercles de relations" flip>Famille proche, amis, collègues : composez vos cercles et retrouvez leurs souvenirs.</FeatureBlock>
 
-<a class="next-page" href="/fonctionnalites/creer/">Créer</a>
+<NextPage href="/fonctionnalites/creer/">Créer</NextPage>

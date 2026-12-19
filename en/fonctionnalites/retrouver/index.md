@@ -17,4 +17,4 @@ By date, place, theme or person: the library is browsed the way you look for thi
 
 <FeatureBlock image="cap-carte-cercles" title="Circles of relationships" flip>Close family, friends, colleagues: compose your circles and find their memories.</FeatureBlock>
 
-<a class="next-page" href="/en/fonctionnalites/creer/">Create</a>
+<NextPage href="/en/fonctionnalites/creer/">Create</NextPage>

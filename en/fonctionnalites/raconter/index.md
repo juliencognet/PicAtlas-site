@@ -17,4 +17,4 @@ A map, a thread of days, steps with their photos: the journal reads like a book.
 
 <FeatureBlock image="cap-retouche" title="Edit without risk" flip>Crop, straighten, adjust the light: the original is never modified.</FeatureBlock>
 
-<a class="next-page" href="/en/fonctionnalites/retrouver/">Find</a>
+<NextPage href="/en/fonctionnalites/retrouver/">Find</NextPage>

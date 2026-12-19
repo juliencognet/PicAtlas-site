@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1540 860" role="img">
+<title>Ce qui entre et ce qui sort de PicAtlas</title>
+<desc>Vos photos restent où elles sont, chez vous. PicAtlas, installé sur votre PC, votre serveur ou votre Raspberry Pi, les lit sans jamais les modifier. Il télécharge des données publiques en https. Seul part, par une connexion chiffrée et seulement quand vous commandez un livre, le PDF du livre et le paiement vers l'imprimeur, notre partenaire.</desc>
+<style>
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+.s{font-family:Fraunces,Georgia,serif;fill:#f7f2e8}
+.i{font-family:Inter,system-ui,sans-serif;fill:#f7f2e8}
+.sk{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs>
+<marker id="aP" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M2 2L10 6L2 10" fill="none" stroke="#f7f2e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="aB" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M2 2L10 6L2 10" fill="none" stroke="#8fb4da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="aO" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2L10 6L2 10" fill="none" stroke="#ffb98f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<g id="lock"><rect x="-11" y="-3" width="22" height="17" rx="3.5" fill="#0d1016" stroke="currentColor" stroke-width="2.6"/><path d="M-6 -3V-8A6 6 0 0 1 6 -8V-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="5.5" r="2.2" fill="currentColor"/></g>
+</defs>
+<rect width="1540" height="860" rx="30" fill="#0d1016"/>
+
+<path class="sk" d="M40 196L490 54L940 196V800H40Z" stroke="#f7f2e8" stroke-width="3.5" fill="#ffffff" fill-opacity=".03"/>
+<text class="s" x="490" y="136" text-anchor="middle" font-size="40" font-weight="300">Chez <tspan font-style="italic" fill="#ffb98f">vous</tspan></text>
+
+<rect class="sk" x="80" y="260" width="210" height="450" rx="22" stroke="#f7f2e8" stroke-width="3"/>
+<g class="sk" stroke="#f7f2e8" stroke-width="2.8">
+<g transform="rotate(-8 160 335)"><rect x="124" y="300" width="64" height="58" rx="3" fill="#0d1016"/><path d="M132 346L148 326L158 338L165 331L180 346Z"/><circle cx="168" cy="313" r="4.5"/></g>
+<g transform="rotate(7 210 335)"><rect x="170" y="298" width="64" height="58" rx="3" fill="#0d1016"/><path d="M178 344L194 324L204 336L211 329L226 344Z"/><circle cx="214" cy="311" r="4.5"/></g>
+<rect x="132" y="400" width="106" height="44" rx="8"/><path d="M146 422H190"/>
+</g>
+<circle cx="220" cy="422" r="4" fill="#ffb98f"/>
+<text class="s" x="185" y="500" text-anchor="middle" font-size="28">Vos photos</text>
+<text class="i" x="185" y="530" text-anchor="middle" font-size="16" opacity=".7">sur votre disque ou NAS</text>
+<text class="i" x="185" y="590" text-anchor="middle" font-size="17" font-weight="500" fill="#ffb98f">restent où elles sont</text>
+<text class="i" x="185" y="616" text-anchor="middle" font-size="16" opacity=".8">jamais déplacées</text>
+<text class="i" x="185" y="640" text-anchor="middle" font-size="16" opacity=".8">jamais modifiées</text>
+
+<path class="sk" d="M294 480H436" stroke="#f7f2e8" stroke-width="3" marker-end="url(#aP)"/>
+<text class="s" x="366" y="458" text-anchor="middle" font-size="19" font-style="italic">lit seulement</text>
+
+<rect class="sk" x="440" y="250" width="390" height="500" rx="22" stroke="#ffb98f" stroke-width="3.5" fill="#ffb98f" fill-opacity=".07"/>
+<text class="s" x="635" y="306" text-anchor="middle" font-size="36" font-weight="400">Pic<tspan font-style="italic" fill="#ffb98f">Atlas</tspan></text>
+<text class="i" x="635" y="336" text-anchor="middle" font-size="15" opacity=".75">une application, trois façons de l'installer</text>
+<g class="sk" stroke="#f7f2e8" stroke-width="2.4">
+<rect x="475" y="362" width="320" height="52" rx="14"/><rect x="475" y="428" width="320" height="52" rx="14"/><rect x="475" y="494" width="320" height="52" rx="14"/>
+<rect x="492" y="376" width="30" height="21" rx="3"/><path d="M507 397V404M498 405H516"/>
+<rect x="492" y="441" width="30" height="11" rx="3"/><rect x="492" y="456" width="30" height="11" rx="3"/>
+<rect x="492" y="507" width="32" height="24" rx="3"/><rect x="498" y="513" width="8" height="8" rx="1"/><path d="M512 514H519M512 521H519"/>
+</g>
+<g class="i" font-size="18" font-weight="500">
+<text class="i" x="544" y="385">Votre PC</text><text class="i" x="544" y="450">Votre serveur</text><text class="i" x="544" y="516">Votre Raspberry Pi</text>
+</g>
+<g class="i" font-size="14" opacity=".7">
+<text class="i" x="544" y="404">application (.exe)</text><text class="i" x="544" y="469">Docker</text><text class="i" x="544" y="535">Home Assistant</text>
+</g>
+<g class="sk" stroke="#f7f2e8" stroke-width="2.6"><path d="M562 600V642C562 656 606 656 606 642V600"/><ellipse cx="584" cy="600" rx="22" ry="8"/><path d="M562 621C562 634 606 634 606 621"/></g>
+<text class="i" x="626" y="612" font-size="18" font-weight="500">Sa propre base</text>
+<text class="i" x="626" y="636" font-size="15" opacity=".75">lieux, visages, thèmes</text>
+<text class="s" x="635" y="714" text-anchor="middle" font-size="19" font-style="italic" fill="#ffb98f">Tout est calculé ici, même les visages</text>
+
+<g transform="translate(130 0)"><path class="sk" d="M1055 60C1032 60 1016 76 1018 96C996 100 988 128 1008 142C990 156 1000 184 1026 184L1270 184C1296 184 1306 156 1286 142C1304 126 1294 98 1270 96C1270 70 1238 56 1218 74C1202 48 1162 46 1148 70C1126 52 1070 50 1055 60Z" stroke="#8fb4da" stroke-width="3.5" fill="#8fb4da" fill-opacity=".08"/></g>
+<text class="s" x="1281" y="132" text-anchor="middle" font-size="32" font-weight="300">Internet</text>
+<text class="i" x="1281" y="162" text-anchor="middle" font-size="16" opacity=".75">des données publiques et libres</text>
+<g class="sk" stroke="#8fb4da" stroke-width="2.4"><rect x="1180" y="280" width="270" height="40" rx="20"/><rect x="1180" y="336" width="270" height="40" rx="20"/><rect x="1180" y="392" width="270" height="40" rx="20"/><rect x="1180" y="448" width="270" height="40" rx="20"/></g>
+<g class="i" font-size="17" text-anchor="middle"><text class="i" x="1315" y="306">Fonds de carte</text><text class="i" x="1315" y="362">Communes, parcs, pays</text><text class="i" x="1315" y="418">Relief des cartes</text><text class="i" x="1315" y="474">Modèles d'analyse</text></g>
+<g class="sk" stroke="#8fb4da" stroke-width="3.2" marker-end="url(#aB)"><path d="M1172 300H836"/><path d="M1172 356H836"/><path d="M1172 412H836"/><path d="M1172 468H836"/></g>
+<g color="#8fb4da"><use xlink:href="#lock" x="1060" y="296"/><use xlink:href="#lock" x="1060" y="352"/><use xlink:href="#lock" x="1060" y="408"/><use xlink:href="#lock" x="1060" y="464"/></g>
+<text class="s" x="1060" y="250" text-anchor="middle" font-size="22" font-style="italic" fill="#8fb4da">on télécharge</text>
+
+
+<g transform="translate(0 -56)"><rect x="832" y="680" width="404" height="48" fill="#0d1016"/>
+<path class="sk" d="M832 680H1236M832 728H1236" stroke="#ffb98f" stroke-width="3.5"/>
+<g class="sk" stroke="#ffb98f" stroke-width="3"><rect x="860" y="688" width="26" height="32" rx="3"/><path d="M866 700H880M866 708H880"/></g>
+<path class="sk" d="M912 704H1234" stroke="#ffb98f" stroke-width="4" marker-end="url(#aO)"/>
+<g transform="translate(1080 704) scale(1.2)" color="#ffb98f"><use xlink:href="#lock"/></g>
+<g class="sk" stroke="#ffb98f" stroke-width="3"><rect x="1250" y="680" width="120" height="48" rx="8"/><path d="M1274 680V658H1346V680M1274 728V750H1346V728"/><path d="M1288 704H1336"/></g>
+<text class="i" x="1120" y="760" text-anchor="middle" font-size="18" font-weight="500" fill="#ffb98f">Le PDF du livre et le paiement</text>
+<text class="i" x="1120" y="784" text-anchor="middle" font-size="15" opacity=".75">chiffrés (https)</text>
+<text class="s" x="1310" y="800" text-anchor="middle" font-size="26"><tspan font-style="italic" fill="#ffb98f">L'imprimeur</tspan></text>
+<text class="i" x="1310" y="826" text-anchor="middle" font-size="16" opacity=".7">notre partenaire</text></g>
+<text class="i" x="1100" y="582" text-anchor="middle" font-size="16" fill="#ffb98f">seulement quand</text><text class="i" x="1100" y="604" text-anchor="middle" font-size="16" fill="#ffb98f">vous commandez un livre</text>
+</svg>

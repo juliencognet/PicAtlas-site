@@ -1,7 +1,10 @@
 import { defineConfig } from 'vitepress';
 
+// Adresse de base : BASE_PATH=/nom-du-depot/ pour un site de projet GitHub Pages, « / » sinon.
+const base = ('/' + (process.env.BASE_PATH || '/').replace(/^\/+|\/+$/g, '') + '/').replace('//', '/');
+
 const nav = (p: string, fr: boolean) => [
-  { text: fr ? 'Fonctionnalités' : 'Features', link: p + '/fonctionnalites/' },
+  { text: fr ? 'Fonctionnalités' : 'Features', link: p + '/' },
   { text: fr ? 'Confidentialité' : 'Privacy', link: p + '/confidentialite/' },
   { text: 'Documentation', link: p + '/documentation/' },
   { text: fr ? 'Télécharger' : 'Download', link: p + '/telecharger/' },
@@ -38,14 +41,15 @@ const sidebar = (p: string, fr: boolean) => [
 ];
 
 export default defineConfig({
+  base,
   title: 'PicAtlas',
   cleanUrls: true,
   lastUpdated: false,
   srcExclude: ['revue/**', 'README.md', 'docs-src/**'],
   head: [
-    ['link', { rel: 'icon', href: '/favicon.ico' }],
-    ['link', { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/fraunces-latin-wght-normal.woff2', crossorigin: '' }],
-    ['link', { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/inter-latin-wght-normal.woff2', crossorigin: '' }],
+    ['link', { rel: 'icon', href: base + 'favicon.ico' }],
+    ['link', { rel: 'preload', as: 'font', type: 'font/woff2', href: base + 'fonts/fraunces-latin-wght-normal.woff2', crossorigin: '' }],
+    ['link', { rel: 'preload', as: 'font', type: 'font/woff2', href: base + 'fonts/inter-latin-wght-normal.woff2', crossorigin: '' }],
     ['meta', { name: 'theme-color', content: '#0d1016' }],
     ['script', {}, "document.documentElement.classList.remove('no-js')"],
   ],

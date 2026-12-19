@@ -15,4 +15,4 @@ Albums, photo books, posters: from a trip, in a few clicks, with the same care a
 
 <FeatureBlock image="cap-activites" title="Activities your way">Hiking, via ferrata, skiing: switch on the ones that matter and find them in a click.</FeatureBlock>
 
-<a class="next-page" href="/en/fonctionnalites/chez-vous/">At your place</a>
+<NextPage href="/en/fonctionnalites/chez-vous/">At your place</NextPage>

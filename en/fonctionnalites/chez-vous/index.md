@@ -15,4 +15,4 @@ On your computer, on a small server at home or on a Raspberry Pi. Your photos st
 
 <FeatureBlock image="cap-detection" title="Everything is adjustable">Usual places, thresholds, activities, language: it is all in the app.</FeatureBlock>
 
-<a class="next-page" href="/en/telecharger/">Download</a>
+<NextPage href="/en/telecharger/">Download</NextPage>

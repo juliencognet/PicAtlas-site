@@ -71,7 +71,7 @@ onMounted(async () => { build(); await nextTick(); measureEnd(); apply(reduced()
 onBeforeUnmount(() => removeEventListener('resize', onResize));
 </script>
 <template>
-  <SceneFrame :h="3" :h-phone="3" :label="T.s2.alt" @progress="apply">
+  <SceneFrame id="decouvrir" :h="3" :h-phone="3" :label="T.s2.alt" @progress="apply">
     <div ref="frame" class="s2">
       <div ref="row" class="s2-row">
         <AlbumCard v-for="(a, k) in ALB" :key="k" :name="a.name[L]" :month="a.month[L]" :shots="a.shots" slots />
@@ -80,8 +80,8 @@ onBeforeUnmount(() => removeEventListener('resize', onResize));
         <span :ref="(e) => { if (e) frames[i] = e as HTMLElement; }" class="s2-fr" />
         <Picture :name="it.src" :pos="it.pos" sizes="260px" :alt="''" />
       </div>
-      <h2 ref="ta" class="t-scene s2-t s2-a" v-html="T.s2.a" />
-      <h2 ref="tb" class="t-scene s2-t s2-b" v-html="T.s2.b" />
+      <h2 ref="ta" class="t-scene s2-t s2-a"><span class="mark" v-html="T.s2.a" /></h2>
+      <h2 ref="tb" class="t-scene s2-t s2-b"><span class="mark" v-html="T.s2.b" /></h2>
     </div>
   </SceneFrame>
 </template>
@@ -96,5 +96,7 @@ onBeforeUnmount(() => removeEventListener('resize', onResize));
 .s2-row .ptitle{opacity:var(--tn,0)}
 .s2-t{position:absolute;left:50%;width:min(14em,92vw);text-align:center;margin:0;z-index:9;transform:translateX(-50%)}
 .s2-a{top:50%;margin-top:-1em}.s2-b{top:11%;opacity:0}
+/* fond « marqueur » : le titre se détache des photos qui passent dessous */
+.s2-t .mark{background:rgb(13 16 22/.82);padding:.04em .28em .1em;line-height:1.3;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:0 0 0 .04em rgb(13 16 22/.82)}
 @media (max-width:760px){.s2-row{flex-direction:column;width:70vw;gap:12px;transform:translate(-50%,-38%)}.s2-row .acard:nth-child(n+3){display:none}.s2-b{top:8%}}
 </style>

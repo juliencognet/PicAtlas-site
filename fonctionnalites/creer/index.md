@@ -15,4 +15,4 @@ Albums, livres photo, affiches : à partir d’un voyage, en quelques clics, ave
 
 <FeatureBlock image="cap-activites" title="Des activités à votre mesure">Randonnée, via ferrata, ski : activez celles qui comptent et retrouvez-les d’un clic.</FeatureBlock>
 
-<a class="next-page" href="/fonctionnalites/chez-vous/">Chez vous</a>
+<NextPage href="/fonctionnalites/chez-vous/">Chez vous</NextPage>

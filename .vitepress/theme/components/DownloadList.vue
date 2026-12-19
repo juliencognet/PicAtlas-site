@@ -4,10 +4,12 @@ import { computed, onMounted, ref } from 'vue';
 import { useData } from 'vitepress';
 import manifest from '../data/manifest.json';
 import dl from '../data/download.json';
+import { BASE } from '../composables/base';
 const { lang } = useData();
 const fr = computed(() => !lang.value.startsWith('en'));
 const m = manifest as any;
-const base = (dl as any).base as string;
+const rawBase = (dl as any).base as string;
+const base = /^https?:/.test(rawBase) ? rawBase : BASE + rawBase;
 const files = m.files as { name: string; target: string; arch: string; kind: string; size: number; sha256: string }[];
 const os = ref('other');
 onMounted(() => { const ua = navigator.userAgent; os.value = /Windows/i.test(ua) ? 'windows' : /Linux/i.test(ua) && !/Android/i.test(ua) ? 'linux' : 'other'; });
@@ -17,7 +19,8 @@ const TARGETS = [['windows', 'Windows'], ['linux', 'Linux'], ['docker', 'Docker'
 const req = (t: string) => m.requirements?.[t] ?? '';
 const by = (t: string) => files.filter((f) => f.target === t);
 const mainFile = computed(() => by(os.value).find((f) => /installer|appimage/.test(f.kind)));
-const guide = (t: string) => (fr.value ? '' : '/en') + '/documentation/installer/' + (t === 'homeassistant' ? 'home-assistant' : t) + '/';
+const warn = computed(() => (fr.value ? 'PicAtlas n’est pas signé : Windows affichera « Windows a protégé votre ordinateur ». Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Vérifiez l’empreinte SHA-256 ci-dessous si vous voulez être certain du fichier.' : 'PicAtlas is not code-signed: Windows will show “Windows protected your PC”. Click “More info”, then “Run anyway”. Check the SHA-256 checksum below if you want to be sure of the file.'));
+const guide = (t: string) => BASE + (fr.value ? '' : '/en') + '/documentation/installer/' + (t === 'homeassistant' ? 'home-assistant' : t) + '/';
 const fix = (s: string) => { try { return decodeURIComponent(escape(s)); } catch { return s; } };
 </script>
 <template>
@@ -26,9 +29,10 @@ const fix = (s: string) => { try { return decodeURIComponent(escape(s)); } catch
       <a class="btn" :href="base + mainFile.name">{{ fr ? 'Télécharger pour ' : 'Download for ' }}{{ os === 'windows' ? 'Windows' : 'Linux' }}</a>
       <p class="note">{{ fr ? 'Version' : 'Version' }} {{ m.version }} · {{ mb(mainFile.size) }} · {{ fr ? 'Gratuit' : 'Free' }}</p>
     </div>
-    <p class="warn">{{ fr ? 'PicAtlas n’est pas signé : Windows affichera « Windows a protégé votre ordinateur ». Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Vérifiez l’empreinte SHA-256 ci-dessous si vous voulez être certain du fichier.' : 'PicAtlas is not code-signed: Windows will show “Windows protected your PC”. Click “More info”, then “Run anyway”. Check the SHA-256 checksum below if you want to be sure of the file.' }}</p>
+    <p v-if="os === 'windows'" class="warn">{{ warn }}</p>
     <section v-for="[t, label] in TARGETS" :id="t" :key="t" class="dl-sec">
       <h2>{{ label }}</h2>
+      <p v-if="t === 'windows' && os !== 'windows'" class="warn">{{ warn }}</p>
       <p class="req">{{ fix(req(t)) }} · <a :href="guide(t)">{{ fr ? 'Guide d’installation' : 'Installation guide' }}</a></p>
       <ul>
         <li v-for="f in by(t)" :key="f.name">

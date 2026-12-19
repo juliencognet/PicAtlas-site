@@ -17,4 +17,4 @@ Une carte, un fil des jours, des étapes avec leurs photos : le carnet se lit co
 
 <FeatureBlock image="cap-retouche" title="Retoucher sans risque" flip>Recadrer, redresser, régler la lumière : l’original n’est jamais modifié.</FeatureBlock>
 
-<a class="next-page" href="/fonctionnalites/retrouver/">Retrouver</a>
+<NextPage href="/fonctionnalites/retrouver/">Retrouver</NextPage>

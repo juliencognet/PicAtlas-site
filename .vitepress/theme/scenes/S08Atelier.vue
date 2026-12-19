@@ -24,14 +24,31 @@ const ar = (n: string) => { const m = img['atelier-' + n]; return m ? m.w / m.h 
 </script>
 <template>
   <section ref="root" class="scene s8" :aria-label="T.s8.title.replace(/<[^>]+>/g, '')">
-    <div class="s8-head"><h2 class="t-scene" v-html="T.s8.title" /><p class="lede">{{ T.s8.lede }}</p></div>
+    <div class="s8-head">
+      <div class="s8-txt">
+        <p class="s8-eyebrow">{{ T.s8.eyebrow }}</p>
+        <h2 class="t-scene" v-html="T.s8.title" /><p class="lede">{{ T.s8.lede }}</p>
+      </div>
+      <div class="s8-flow" aria-hidden="true">
+        <figure class="s8-src"><Picture name="visage-4" sizes="140px" alt="" /><figcaption>{{ T.s8.yours }}</figcaption></figure>
+        <span class="s8-arrow">→</span>
+        <span class="s8-count">{{ T.s8.styles }}</span>
+      </div>
+    </div>
     <div class="s8-band"><div ref="s1" class="s8-strip"><figure v-for="n in A" :key="n" tabindex="0" :style="{ aspectRatio: ar(n) }"><Picture :name="'atelier-' + n" sizes="(min-width:760px) 420px, 280px" :alt="NAMES[n]" /><figcaption class="cap">{{ NAMES[n] }}</figcaption></figure></div></div>
     <div class="s8-band"><div ref="s2" class="s8-strip"><figure v-for="n in B" :key="n" tabindex="0" :style="{ aspectRatio: ar(n) }"><Picture :name="'atelier-' + n" sizes="(min-width:760px) 420px, 280px" :alt="NAMES[n]" /><figcaption class="cap">{{ NAMES[n] }}</figcaption></figure></div></div>
   </section>
 </template>
 <style>
 .s8{padding:clamp(96px,16vh,200px) 0;display:flex;flex-direction:column;gap:20px;overflow:hidden}
-.s8-head{padding:0 var(--pad) 64px;max-width:1200px;margin:0 auto;width:100%}
+.s8-head{padding:0 var(--pad) 64px;max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.s8-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:6px 14px;border:1px solid rgb(255 185 143/.5);border-radius:99px;color:var(--glow);font:500 14px var(--sans);letter-spacing:.04em}
+.s8-flow{display:flex;align-items:center;gap:20px;flex:none;padding-bottom:8px}
+.s8-src{margin:0;width:120px}.s8-src .pic img{aspect-ratio:1;border-radius:8px;border:3px solid #fff;box-shadow:0 10px 26px rgb(0 0 0/.45)}
+.s8-src figcaption{margin-top:10px;text-align:center;font:500 13px var(--sans);color:rgb(255 255 255/.7)}
+.s8-arrow{font:300 40px/1 var(--serif);color:var(--glow)}
+.s8-count{font:italic 300 40px/1 var(--serif);color:#fff}
+@media (max-width:900px){.s8-head{flex-direction:column;align-items:flex-start}.s8-src{width:84px}}
 .s8-band{overflow:hidden}
 .s8-strip{display:flex;gap:20px;width:max-content;will-change:transform}
 .s8-strip figure{position:relative;margin:0;height:420px;flex:none;overflow:hidden}
