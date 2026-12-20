@@ -4,9 +4,9 @@
   "version": "0.2.0",
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "node scripts/prepare.mjs && npm run build:ci",
-    "build:ci": "node scripts/check-images.mjs && vitepress build && node scripts/check-links.mjs",
+    "dev": "node scripts/gen-pages.mjs --docs-only && vitepress dev",
+    "build": "node scripts/gen-pages.mjs --docs-only && node scripts/prepare.mjs && npm run build:ci",
+    "build:ci": "node scripts/gen-pages.mjs --docs-only && node scripts/check-images.mjs && vitepress build && node scripts/check-links.mjs",
     "preview": "vitepress preview"
   },
   "devDependencies": {
