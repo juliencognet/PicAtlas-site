@@ -37,7 +37,7 @@ $env:BASE_PATH = '/PicAtlas-site/'
 npm run build:ci
 ```
 
-Le résultat se trouve dans `.vitepress/dist`. La commande `npm run build` régénère aussi les ressources à partir du dépôt PicAtlas voisin ; `build:ci` utilise les ressources déjà présentes dans ce dépôt.
+Le résultat se trouve dans `.vitepress/dist`. La commande `npm run build` régénère aussi les ressources à partir du dépôt PicAtlas voisin ; `build:ci` utilise les ressources déjà présentes dans ce dépôt. La préparation s'arrête si une photo source ou une capture attendue manque, y compris pour les images déjà publiées. Pour retirer volontairement une image, retirer aussi son entrée du manifeste `.vitepress/theme/data/images.json`. Les deux constructions vérifient le manifeste et les fichiers d'image.
 
 ## Publier les binaires
 

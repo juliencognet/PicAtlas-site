@@ -5,14 +5,13 @@ import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { removedImages } from './check-images.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const site = path.resolve(here, '..');
 const repo = path.resolve(process.env.PICATLAS_REPO || path.join(site, '..', 'PicAtlas'));
 const out = path.join(site, 'public', 'img');
 const dataDir = path.join(site, '.vitepress', 'theme', 'data');
-fs.mkdirSync(out, { recursive: true });
-fs.mkdirSync(dataDir, { recursive: true });
 
 const WIDTHS = [480, 960, 1600, 2400];
 const manifest = {};   // nom -> { w, h, widths }
@@ -21,22 +20,6 @@ const photos = path.join(repo, 'storage', 'exemples_creations', 'photos');
 const didact = process.env.PICATLAS_CAPTURES || path.join(repo, 'front', 'src', 'assets', 'didacticiel');
 const exemples = path.join(repo, 'back', 'app', 'assets', 'creations', 'exemples');
 const composer = path.join(repo, 'front', 'src', 'assets', 'composer');
-
-// Licence distribuée avec le site : copie directe depuis l'arbre source, pour éviter que la vitrine garde une ancienne version.
-const licenseSource = path.join(repo, 'packaging', 'LICENSE.txt');
-const licensePublicDir = path.join(site, 'public', 'download');
-if (fs.existsSync(licenseSource)) {
-  fs.mkdirSync(licensePublicDir, { recursive: true });
-  fs.copyFileSync(licenseSource, path.join(licensePublicDir, 'LICENSE.txt'));
-  console.log('licence : synchronisée depuis packaging/LICENSE.txt');
-}
-
-const thirdPartySource = path.join(repo, 'build', 'THIRD_PARTY_NOTICES.txt');
-if (fs.existsSync(thirdPartySource)) {
-  fs.mkdirSync(licensePublicDir, { recursive: true });
-  fs.copyFileSync(thirdPartySource, path.join(licensePublicDir, 'THIRD_PARTY_NOTICES.txt'));
-  console.log('avis tiers : synchronisés depuis build/THIRD_PARTY_NOTICES.txt');
-}
 
 /** nom de sortie -> fichier source, recadrage facultatif { cx, cy, s } (centre et côté en part de la hauteur) */
 const jobs = [];
@@ -57,8 +40,8 @@ VISAGES.forEach(([id, cx, cy, s], i) => add(`visage-${i}`, path.join(photos, `${
 // Captures du didacticiel (celles que la vitrine retient)
 for (const n of ['02-explorer', '03-albums', '04-recherche', '05-carnet', '06-etapes', '07-photo', '08-crans', '09-retouche', '10-modifier', '11-activites',
   '12-famille', '16-carte-cercles', '17-phototheque', '18-themes', '19-voyages', '20-chercher', '23-detection', '24-menu', '01-page-accueil', '21-composer']) {
-  const f = ['.jpg', '.png'].map((e) => path.join(didact, n + e)).find(fs.existsSync);
-  if (f) add(`cap-${n.replace(/^\d+-/, '')}`, f);
+  const f = ['.jpg', '.png'].map((e) => path.join(didact, n + e)).find(fs.existsSync) || path.join(didact, n + '.jpg');
+  add(`cap-${n.replace(/^\d+-/, '')}`, f);
 }
 // Captures propres au site (captures/, versionnées) : l'éditeur de livre et le studio photo, en 2400 × 1500
 const propres = path.join(site, 'captures');
@@ -70,8 +53,35 @@ for (const f of fs.readdirSync(composer).filter((x) => /^album-.*\.jpg$/.test(x)
 // Logo
 add('logo', path.join(repo, 'front', 'src', 'assets', 'logo.png'));
 
+const missing = jobs.filter(({ file }) => !fs.existsSync(file));
+if (missing.length) {
+  throw new Error(`Images sources manquantes :\n${missing.map(({ name, file }) => `  ${name} : ${file}`).join('\n')}`);
+}
+const manifestFile = path.join(dataDir, 'images.json');
+if (fs.existsSync(manifestFile)) {
+  const previous = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+  const removed = removedImages(previous, jobs.map(({ name }) => name));
+  if (removed.length) throw new Error(`Images précédemment publiées sans source : ${removed.join(', ')}`);
+}
+
+fs.mkdirSync(out, { recursive: true });
+fs.mkdirSync(dataDir, { recursive: true });
+const licenseSource = path.join(repo, 'packaging', 'LICENSE.txt');
+const licensePublicDir = path.join(site, 'public', 'download');
+if (fs.existsSync(licenseSource)) {
+  fs.mkdirSync(licensePublicDir, { recursive: true });
+  fs.copyFileSync(licenseSource, path.join(licensePublicDir, 'LICENSE.txt'));
+  console.log('licence : synchronisée depuis packaging/LICENSE.txt');
+}
+
+const thirdPartySource = path.join(repo, 'build', 'THIRD_PARTY_NOTICES.txt');
+if (fs.existsSync(thirdPartySource)) {
+  fs.mkdirSync(licensePublicDir, { recursive: true });
+  fs.copyFileSync(thirdPartySource, path.join(licensePublicDir, 'THIRD_PARTY_NOTICES.txt'));
+  console.log('avis tiers : synchronisés depuis build/THIRD_PARTY_NOTICES.txt');
+}
+
 async function make({ name, file, crop }) {
-  if (!fs.existsSync(file)) { console.warn(`absent : ${file}`); return; }
   let img = sharp(file).rotate();
   const meta = await img.metadata();
   let W = meta.width, H = meta.height;
@@ -95,7 +105,7 @@ async function make({ name, file, crop }) {
   manifest[name] = { w: W, h: H, widths };
 }
 for (const j of jobs) await make(j);
-fs.writeFileSync(path.join(dataDir, 'images.json'), JSON.stringify(manifest));
+fs.writeFileSync(manifestFile, JSON.stringify(manifest));
 console.log(`images : ${Object.keys(manifest).length}`);
 
 // ---------------------------------------------------------------- globe : terres en points, depuis Natural Earth
