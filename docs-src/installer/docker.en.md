@@ -52,6 +52,174 @@ Edit `.env`:
 | `PICATLAS_PORT` | the port, `8765` by default |
 | `PUID`, `PGID` | the numeric user owning your photos (`id -u`, `id -g`): needed so PicAtlas can save a rotation or retouch |
 
+## Windows: a local disk or NAS
+
+On Windows, Docker Desktop and Podman do not accept exactly the same paths in Compose. The folder inside the container is always **`/photos`**; only the `PHOTOS_DIR` value changes with the engine.
+
+| Docker engine | Local disk | Network disk |
+|---|---|---|
+| Docker Desktop | Windows path with forward slashes, for example `C:/Users/Julien/Pictures` | SMB share mounted as a Windows drive, for example `W:/Photos`, or a Linux/WSL mount |
+| Podman on Windows | WSL path, for example `/mnt/c/Users/Julien/Pictures` | SMB/CIFS share mounted in WSL, for example `/mnt/picatlas-photos` |
+
+Do not use a UNC address such as `\\192.168.1.30\Photos` directly in Compose: it belongs to the Windows host and is not a Linux container path.
+
+### Docker Desktop: local disk
+
+In Docker Desktop, make sure the relevant drive is shared with containers (**Resources › File Sharing** or WSL integration, depending on your Docker Desktop version). Then use forward slashes in `.env`:
+
+```ini
+PHOTOS_DIR=C:/Users/Julien/Pictures
+PUID=1000
+PGID=1000
+```
+
+Verify the mount with Docker Desktop:
+
+```powershell
+docker compose config
+docker compose exec --user 1000:1000 picatlas python -c "import os; print(os.path.isdir('/photos')); print(os.access('/photos', os.R_OK | os.X_OK)); print(os.listdir('/photos')[:10])"
+```
+
+In PicAtlas, choose `/photos` as the source.
+
+The `PUID` and `PGID` values above suit a common Linux setup. They may be adjusted for the account used by Docker Desktop or WSL. If Docker Desktop refuses the folder, check the drive sharing permissions in Docker Desktop first.
+
+### Podman: local disk in WSL
+
+On Windows with **Podman**, use WSL as the Linux environment for Podman. Compose must receive a Linux path visible in WSL.
+
+Open WSL and verify that the folder is visible:
+
+```bash
+wsl -d Ubuntu-24.04
+ls /mnt/c/Users/Julien/Pictures
+```
+
+In `.env`, use the WSL path:
+
+```ini
+PHOTOS_DIR=/mnt/c/Users/Julien/Pictures
+PUID=1000
+PGID=1000
+```
+
+The folder and files must be readable by the user specified with `PUID` and `PGID`. To find the WSL account UID/GID:
+
+```bash
+id
+```
+
+Start from WSL:
+
+```bash
+cd /mnt/c/Users/Julien/Downloads/picatlas-0.3.3-docker-compose/picatlas
+podman compose up -d
+```
+
+Verify the mount produced by Compose:
+
+```bash
+podman compose config
+podman exec --user 1000:1000 picatlas python -c "import os; print(os.listdir('/photos')[:10])"
+```
+
+In PicAtlas, choose `/photos` as the source.
+
+### Mount a network NAS
+
+For a Synology, SMB or CIFS share, mount the share in the Linux environment that starts Compose instead of passing a UNC address directly.
+
+#### Docker Desktop
+
+Two approaches are possible:
+
+- mount the share as a Windows drive (for example `W:/Photos`) before running `docker compose` from Windows;
+- run Compose from a WSL distribution and mount the share with CIFS in that distribution.
+
+Example when the Windows drive is already mounted:
+
+```ini
+PHOTOS_DIR=W:/Photos
+PUID=1000
+PGID=1000
+```
+
+If Docker Desktop does not share that drive or refuses the folder, use a CIFS mount in WSL and start `docker compose` from that distribution.
+
+#### Podman
+
+Mount the share in WSL before starting PicAtlas. The example below uses `192.168.1.30` as the NAS address:
+
+```bash
+wsl -d Ubuntu-24.04
+sudo mkdir -p /mnt/picatlas-photos
+sudo nano /root/.smb-picatlas
+```
+
+Write one setting per line:
+
+```ini
+username=YOUR_USERNAME
+password=YOUR_PASSWORD
+domain=WORKGROUP
+```
+
+Restrict access to the password file:
+
+```bash
+sudo chmod 600 /root/.smb-picatlas
+```
+
+Mount the share:
+
+```bash
+sudo mount -t cifs //192.168.1.30/Photos /mnt/picatlas-photos \
+  -o credentials=/root/.smb-picatlas,uid=1000,gid=1000,file_mode=0775,dir_mode=0775,vers=3.0
+```
+
+Verify that the photos are visible:
+
+```bash
+ls /mnt/picatlas-photos
+```
+
+Then use that Linux path in `.env`:
+
+```ini
+PHOTOS_DIR=/mnt/picatlas-photos
+PUID=1000
+PGID=1000
+```
+
+Restart Compose from WSL:
+
+```bash
+podman compose up -d --force-recreate
+```
+
+In PicAtlas, use `/photos` as the source folder.
+
+To mount the share automatically after WSL restarts, add this line to `/etc/fstab`:
+
+```fstab
+//192.168.1.30/Photos /mnt/picatlas-photos cifs credentials=/root/.smb-picatlas,uid=1000,gid=1000,file_mode=0775,dir_mode=0775,vers=3.0,nofail 0 0
+```
+
+### Verify the mounted folder
+
+A successful setup should allow these commands with your Compose engine:
+
+```powershell
+docker compose config
+# or: podman compose config
+docker compose exec --user 1000:1000 picatlas python -c "import os; print(os.path.isdir('/photos')); print(os.access('/photos', os.R_OK | os.X_OK)); print(os.listdir('/photos')[:10])"
+docker compose exec --user 1000:1000 picatlas python -c "p='/photos/.picatlas-write-test'; open(p,'w').write('ok'); import os; os.unlink(p); print('write ok')"
+```
+
+With Podman, replace `docker compose` by `podman compose` in the commands.
+
+Do not enter a direct UNC address such as `\\server\photos` in `PHOTOS_DIR`. Use a Windows path shared with Docker Desktop, or a Linux path visible in WSL. Do not enter the host path into PicAtlas's source assistant either: inside the container, the source is `/photos`.
+
 Write your password (**at least 8 characters**) in `secrets/picatlas_password`, on one line:
 
 ```bash

@@ -63,6 +63,174 @@ Ouvrez `.env` avec un éditeur de texte et réglez :
 | `PICATLAS_PORT` | le port, `8765` par défaut |
 | `PUID`, `PGID` | le numéro de l’utilisateur propriétaire de vos photos (`id -u` et `id -g` pour le connaître) : nécessaire pour que PicAtlas puisse enregistrer une rotation ou une retouche |
 
+## Windows : dossier local ou NAS
+
+Sur Windows, Docker Desktop et Podman n’acceptent pas exactement les mêmes chemins dans Compose. Le dossier intérieur du conteneur reste toujours **`/photos`** ; seule la valeur de `PHOTOS_DIR` change selon le moteur utilisé.
+
+| Moteur Docker | Disque local | Disque réseau |
+|---|---|---|
+| Docker Desktop | chemin Windows avec barres obliques, par exemple `C:/Users/Julien/Pictures` | partage SMB monté comme lecteur Windows, par exemple `W:/Photos`, ou montage Linux/WSL |
+| Podman sous Windows | chemin WSL, par exemple `/mnt/c/Users/Julien/Pictures` | partage SMB/CIFS monté dans WSL, par exemple `/mnt/picatlas-photos` |
+
+N’utilisez pas directement une adresse UNC telle que `\\192.168.1.30\Photos` dans Compose : elle appartient au Windows hôte et n’est pas un chemin Linux du conteneur.
+
+### Docker Desktop : disque local
+
+Dans Docker Desktop, vérifiez que le lecteur concerné est partagé avec les conteneurs (réglages **Resources › File Sharing** ou intégration WSL, selon votre version). Puis utilisez dans `.env` un chemin Windows avec des `/` :
+
+```ini
+PHOTOS_DIR=C:/Users/Julien/Pictures
+PUID=1000
+PGID=1000
+```
+
+Vérifiez que Docker Desktop voit le montage :
+
+```powershell
+docker compose config
+docker compose exec --user 1000:1000 picatlas python -c "import os; print(os.path.isdir('/photos')); print(os.access('/photos', os.R_OK | os.X_OK)); print(os.listdir('/photos')[:10])"
+```
+
+Dans PicAtlas, choisissez `/photos` comme source.
+
+Les identifiants `PUID` et `PGID` de l’exemple conviennent à une installation Linux courante. Ils peuvent être adaptés au compte utilisé par Docker Desktop ou WSL. Si Docker Desktop refuse le dossier, vérifiez d’abord les autorisations de partage du lecteur dans Docker Desktop.
+
+### Podman : disque local dans WSL
+
+Sous Windows avec **Podman**, utilisez WSL comme environnement Linux de Podman. Compose doit recevoir un chemin Linux accessible depuis WSL.
+
+Ouvrez WSL puis vérifiez que le dossier est visible :
+
+```bash
+wsl -d Ubuntu-24.04
+ls /mnt/c/Users/Julien/Pictures
+```
+
+Dans `.env`, utilisez le chemin WSL :
+
+```ini
+PHOTOS_DIR=/mnt/c/Users/Julien/Pictures
+PUID=1000
+PGID=1000
+```
+
+Le dossier et les fichiers doivent être lisibles par l’utilisateur indiqué par `PUID` et `PGID`. Pour lire l’UID/GID du compte WSL :
+
+```bash
+id
+```
+
+Démarrez depuis WSL :
+
+```bash
+cd /mnt/c/Users/Julien/Downloads/picatlas-0.3.3-docker-compose/picatlas
+podman compose up -d
+```
+
+Vérifiez le montage produit par Compose :
+
+```bash
+podman compose config
+podman exec --user 1000:1000 picatlas python -c "import os; print(os.listdir('/photos')[:10])"
+```
+
+Dans PicAtlas, choisissez `/photos` comme source.
+
+### Monter un disque réseau NAS
+
+Pour un partage Synology, SMB ou CIFS, il vaut mieux monter le partage dans l’environnement Linux qui lance Compose plutôt que de le transmettre directement sous forme d’adresse UNC.
+
+#### Avec Docker Desktop
+
+Deux solutions sont possibles :
+
+- montez le partage comme lecteur Windows (par exemple `W:/Photos`) avant de lancer `docker compose` depuis Windows ;
+- lancez Compose depuis une distribution WSL et montez le partage avec CIFS dans cette distribution.
+
+Exemple avec un lecteur Windows déjà monté :
+
+```ini
+PHOTOS_DIR=W:/Photos
+PUID=1000
+PGID=1000
+```
+
+Si Docker Desktop ne partage pas ce lecteur ou refuse le dossier, préférez le montage CIFS dans WSL puis lancez `docker compose` depuis cette distribution.
+
+#### Avec Podman
+
+Montez le partage dans WSL avant de lancer PicAtlas. Dans l’exemple ci-dessous, `192.168.1.30` est l’adresse du NAS :
+
+```bash
+wsl -d Ubuntu-24.04
+sudo mkdir -p /mnt/picatlas-photos
+sudo nano /root/.smb-picatlas
+```
+
+Écrivez dans ce fichier une ligne par réglage :
+
+```ini
+username=VOTRE_UTILISATEUR
+password=VOTRE_MOT_DE_PASSE
+domain=WORKGROUP
+```
+
+Limitez ensuite les permissions du fichier contenant le mot de passe :
+
+```bash
+sudo chmod 600 /root/.smb-picatlas
+```
+
+Montez le partage :
+
+```bash
+sudo mount -t cifs //192.168.1.30/Photos /mnt/picatlas-photos \
+  -o credentials=/root/.smb-picatlas,uid=1000,gid=1000,file_mode=0775,dir_mode=0775,vers=3.0
+```
+
+Vérifiez que les photos sont visibles :
+
+```bash
+ls /mnt/picatlas-photos
+```
+
+Puis utilisez ce chemin Linux dans `.env` :
+
+```ini
+PHOTOS_DIR=/mnt/picatlas-photos
+PUID=1000
+PGID=1000
+```
+
+Redémarrez Compose depuis WSL :
+
+```bash
+podman compose up -d --force-recreate
+```
+
+Dans PicAtlas, utilisez à nouveau `/photos` comme dossier source.
+
+Pour monter automatiquement le partage après le redémarrage de WSL, ajoutez la ligne suivante à `/etc/fstab` :
+
+```fstab
+//192.168.1.30/Photos /mnt/picatlas-photos cifs credentials=/root/.smb-picatlas,uid=1000,gid=1000,file_mode=0775,dir_mode=0775,vers=3.0,nofail 0 0
+```
+
+### Vérifier le dossier monté
+
+Un lancement réussi doit permettre ces commandes avec votre moteur Compose :
+
+```powershell
+docker compose config
+# ou : podman compose config
+docker compose exec --user 1000:1000 picatlas python -c "import os; print(os.path.isdir('/photos')); print(os.access('/photos', os.R_OK | os.X_OK)); print(os.listdir('/photos')[:10])"
+docker compose exec --user 1000:1000 picatlas python -c "p='/photos/.picatlas-write-test'; open(p,'w').write('ok'); import os; os.unlink(p); print('write ok')"
+```
+
+Avec Podman, remplacez `docker compose` par `podman compose` dans les commandes.
+
+Ne tapez pas une adresse UNC directe telle que `\\serveur\photos` dans `PHOTOS_DIR`. Utilisez un chemin Windows partagé avec Docker Desktop, ou un chemin Linux accessible dans WSL. Ne tapez pas non plus le chemin hôte dans l’assistant PicAtlas : dans le conteneur, la source est `/photos`.
+
 ### Le mot de passe
 
 Écrivez le mot de passe de votre choix (**8 caractères au moins**) dans le fichier `secrets/picatlas_password`, sur une seule ligne :
