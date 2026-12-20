@@ -8,11 +8,59 @@ title: Release notes
 *Release notes are written in French.*
 
 
+## 0.3.3 · 2026-12-20
+
+#### Ajouté
+
+#### Modifié
+
+#### Corrigé
+
+## 0.3.2 · 2026-12-19
+
+#### Ajouté
+
+#### Modifié
+
+#### Corrigé
+
+## 0.3.3 · 2026-12-20
+
+#### Ajouté
+
+#### Modifié
+
+#### Corrigé
+
 ## 0.3.1 · 2026-12-19
 
 #### Corrigé
 
 - Linux : la fenêtre s'ouvre sur les distributions plus récentes que Debian 12 et sous WSL ; si elle ne le peut pas, PicAtlas s'ouvre dans le navigateur au lieu de s'arrêter.
+
+## 0.3.3 · 2026-12-20
+
+#### Ajouté
+
+#### Modifié
+
+#### Corrigé
+
+## 0.3.2 · 2026-12-19
+
+#### Ajouté
+
+#### Modifié
+
+#### Corrigé
+
+## 0.3.3 · 2026-12-20
+
+#### Ajouté
+
+#### Modifié
+
+#### Corrigé
 
 ## 0.3.0 · 2026-12-19
 
