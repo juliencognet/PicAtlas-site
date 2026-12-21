@@ -1,8 +1,8 @@
 {
  "name": "PicAtlas",
- "version": "0.3.3",
- "commit": "3a1ee16",
- "built": "2026-12-20",
+ "version": "0.3.4",
+ "commit": "1afe90b",
+ "built": "2026-12-21",
  "signed": false,
  "requirements": {
   "windows": "Windows 10 ou 11, 64 bits ; WebView2 (présent sur Windows 11)",
@@ -12,49 +12,49 @@
  },
  "files": [
   {
-   "name": "PicAtlas-0.3.3-windows-x64-setup.exe",
+   "name": "PicAtlas-0.3.4-windows-x64-setup.exe",
    "target": "windows",
    "os": "windows",
    "arch": "x64",
    "kind": "installer",
-   "size": 396921690,
-   "sha256": "af8c4f6e9b7e5891caf3a6e3e8a8d9af934f3e7a613e8e97002737c1d1019643"
+   "size": 397152629,
+   "sha256": "6c498f994af77f8a0cf21efda9a614391d6aafdbcebdaa4abfb35906bee8c1d2"
   },
   {
-   "name": "PicAtlas-0.3.3-linux-x86_64.AppImage",
+   "name": "PicAtlas-0.3.4-linux-x86_64.AppImage",
    "target": "linux",
    "os": "linux",
    "arch": "x86_64",
    "kind": "appimage",
-   "size": 668850680,
-   "sha256": "167a9729451d441e101dcb5d2c7e220014f40686fd2aaabc64141273f44b9382"
+   "size": 668957176,
+   "sha256": "89224cd7958ba91cbfcb971a821b42cad04a5da044dd1b881030afc62bdde269"
   },
   {
-   "name": "PicAtlas-0.3.3-linux-x86_64.tar.gz",
+   "name": "PicAtlas-0.3.4-linux-x86_64.tar.gz",
    "target": "linux",
    "os": "linux",
    "arch": "x86_64",
    "kind": "archive",
-   "size": 794573085,
-   "sha256": "b94a81e7cd9acea034391d934dbf2e0b8eb34e7bf8a8b5dcce53b3d82b3d70fb"
+   "size": 794811647,
+   "sha256": "db9107d2e1496a917c1346658342256961222505e2e54c82acc063e3e5315ff0"
   },
   {
-   "name": "picatlas-0.3.3-docker-compose.zip",
+   "name": "picatlas-0.3.4-docker-compose.zip",
    "target": "docker",
    "os": "linux",
    "arch": "any",
    "kind": "compose",
-   "size": 3795,
-   "sha256": "a72fe26d6af9624cd9e47730dfc4a54339e27915b23861f8dae8a36c77873f79"
+   "size": 3796,
+   "sha256": "cf83d8daf6aa17ec866d3952bce5d27d2f70f3ce8cf2d4742dffe7b24a356d94"
   },
   {
-   "name": "picatlas-0.3.3-homeassistant.zip",
+   "name": "picatlas-0.3.4-homeassistant.zip",
    "target": "homeassistant",
    "os": "linux",
    "arch": "any",
    "kind": "addon",
-   "size": 121637,
-   "sha256": "69a1f3dabe2b35ce288a0129899f467a0c0d8f3ad52dd28778f07e92ed682866"
+   "size": 122035,
+   "sha256": "2591519c1796ed229ffdb907ab8b644d5a280f07c10650d3e0b1988b67b0bcc6"
   }
  ]
 }
