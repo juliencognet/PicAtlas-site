@@ -164,7 +164,7 @@ for (const lang of ['fr', 'en']) {
   const fr = lang === 'fr', pre = fr ? '' : 'en/';
   if (!docsOnly) {
     out(`${pre}telecharger/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Télécharger' : 'Download'}\n---\n\n# ${fr ? 'À vous de partir' : 'Over to you'}\n\n<DownloadList />\n`);
-    out(`${pre}notes-de-version/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Notes de version' : 'Release notes'}\n---\n\n# ${fr ? 'Notes de version' : 'Release notes'}\n\n${fr ? '' : '*Release notes are written in French.*\n\n'}${changelog()}`);
+    out(`${pre}notes-de-version/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Notes de version' : 'Release notes'}\n---\n\n# ${fr ? 'Notes de version' : 'Release notes'}\n\n${fr ? '' : '*Release notes are written in French.*\n\n'}<div class="notes-page">\n\n${changelog().trim()}\n\n</div>\n`);
   }
   // licences/index.md (FR et EN) s'écrit à la main : ne pas le générer ici, le texte complet serait perdu.
   out(`${pre}credits/index.md`, `---\nlayout: page\ntitle: ${fr ? 'Crédits photo' : 'Photo credits'}\n---\n\n# ${fr ? 'Crédits photo' : 'Photo credits'}\n\n${fr ? 'Les photos de ce site viennent d’Unsplash (licence Unsplash). Merci à leurs auteurs.' : 'The photos on this site come from Unsplash (Unsplash licence). Thanks to their authors.'}\n\n<CreditsList />\n`);

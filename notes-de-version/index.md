@@ -5,6 +5,7 @@ title: Notes de version
 
 # Notes de version
 
+<div class="notes-page">
 
 ## 0.3.4 · 2026-12-21
 
@@ -62,3 +63,5 @@ Première version de PicAtlas.
 - Applications Windows (installeur) et Linux (AppImage et archive), images Docker (amd64 et arm64), module Home Assistant.
 - Accès par mot de passe pour le mode serveur (Docker, Home Assistant).
 - Français et anglais.
+
+</div>
