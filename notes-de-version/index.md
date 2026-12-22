@@ -7,6 +7,13 @@ title: Notes de version
 
 <div class="notes-page">
 
+## 0.3.5 · 2026-12-22
+
+#### Modifié
+
+- Photothèque utilisable pendant sa préparation : dossiers, dates et voyages tout de suite, photos au dernier niveau
+- Documentation : livrer depuis main, sans branche de version
+
 ## 0.3.4 · 2026-12-21
 
 #### Modifié

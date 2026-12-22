@@ -1,8 +1,8 @@
 {
  "name": "PicAtlas",
- "version": "0.3.4",
- "commit": "1afe90b",
- "built": "2026-12-21",
+ "version": "0.3.5",
+ "commit": "44a1ab6",
+ "built": "2026-12-22",
  "signed": false,
  "requirements": {
   "windows": "Windows 10 ou 11, 64 bits ; WebView2 (présent sur Windows 11)",
@@ -12,49 +12,49 @@
  },
  "files": [
   {
-   "name": "PicAtlas-0.3.4-windows-x64-setup.exe",
+   "name": "PicAtlas-0.3.5-windows-x64-setup.exe",
    "target": "windows",
    "os": "windows",
    "arch": "x64",
    "kind": "installer",
-   "size": 397152629,
-   "sha256": "6c498f994af77f8a0cf21efda9a614391d6aafdbcebdaa4abfb35906bee8c1d2"
+   "size": 397178425,
+   "sha256": "45ad0665449e17d3c81941875111636561d8a6b2460e9c8bae8152feba1c2b9d"
   },
   {
-   "name": "PicAtlas-0.3.4-linux-x86_64.AppImage",
+   "name": "PicAtlas-0.3.5-linux-x86_64.AppImage",
    "target": "linux",
    "os": "linux",
    "arch": "x86_64",
    "kind": "appimage",
-   "size": 668957176,
-   "sha256": "89224cd7958ba91cbfcb971a821b42cad04a5da044dd1b881030afc62bdde269"
+   "size": 668965368,
+   "sha256": "5d2e822e4f6cc5e41db19f0e49b9c548e57fce1ada65fbbb966a6dab9bf5e1aa"
   },
   {
-   "name": "PicAtlas-0.3.4-linux-x86_64.tar.gz",
+   "name": "PicAtlas-0.3.5-linux-x86_64.tar.gz",
    "target": "linux",
    "os": "linux",
    "arch": "x86_64",
    "kind": "archive",
-   "size": 794811647,
-   "sha256": "db9107d2e1496a917c1346658342256961222505e2e54c82acc063e3e5315ff0"
+   "size": 794816663,
+   "sha256": "c1ca230b30328e53d23c13a2f95d8e4d9078c954b18ead63225afac95ed7ef0a"
   },
   {
-   "name": "picatlas-0.3.4-docker-compose.zip",
+   "name": "picatlas-0.3.5-docker-compose.zip",
    "target": "docker",
    "os": "linux",
    "arch": "any",
    "kind": "compose",
    "size": 3796,
-   "sha256": "cf83d8daf6aa17ec866d3952bce5d27d2f70f3ce8cf2d4742dffe7b24a356d94"
+   "sha256": "7ffc9e4857c5af7f461dc074bfd86429ce28d14aa9c64f7815dd89bc2a8d8ff1"
   },
   {
-   "name": "picatlas-0.3.4-homeassistant.zip",
+   "name": "picatlas-0.3.5-homeassistant.zip",
    "target": "homeassistant",
    "os": "linux",
    "arch": "any",
    "kind": "addon",
    "size": 122035,
-   "sha256": "2591519c1796ed229ffdb907ab8b644d5a280f07c10650d3e0b1988b67b0bcc6"
+   "sha256": "ea23ea0c9e6704b3e338ad2e8c3d227e55b4dd49313b5fcb4f8464728b8bb864"
   }
  ]
 }
