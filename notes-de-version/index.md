@@ -7,6 +7,37 @@ title: Notes de version
 
 <div class="notes-page">
 
+## 0.3.6 · 2026-12-23
+
+#### Ajouté
+
+- Nouvel Accueil : tout en un écran, avec icônes, derniers albums modifiés et devise au démarrage
+  - disposition « Les rayons » : le souvenir à gauche, la photothèque, les voyages, les thèmes, les proches et les albums en rangées à droite
+  - icônes sur les accès à la photothèque et sur les thèmes ; le nombre de photos est dans le lien de la photothèque
+  - albums rangés du dernier modifié au plus ancien
+  - écran de démarrage : attend que l'Accueil soit prêt, avec la devise « Explorez · Revivez · Composez », aussi sur la bienvenue
+
+#### Modifié
+
+- Analyse des images : les fichiers illisibles ne bloquent plus la mesure des photos suivantes
+- Base de données : exporter et importer sa bibliothèque d'une machine à l'autre, sauvegarde automatique
+  - Archive de la base, des réglages, des thèmes et des traces ; empreintes et miniatures au choix.
+  - Import avec changement du dossier des photos, contrôlé avant tout remplacement ; ce qui a déjà été calculé ici est repris.
+  - Sauvegarde automatique de la base dans un dossier, chaque jour, semaine ou mois.
+  - Bases et sauvegardes gardées : remettre en service, supprimer.
+  - Opérations bloquantes suivies à l'écran sur tous les onglets ; un échange de fichiers coupé est défait au démarrage, et aucun autre fil n'ouvre la base pendant l'échange.
+  - « Ce qui reste à faire » dans la fenêtre Mise à jour.
+- Accueil plus rapide au premier lancement : atlas calculé une seule fois, souvenir affiché tout de suite
+  - L'atlas n'est plus calculé en double au démarrage, et celui qui est gardé survit aux mises à jour
+  - Le souvenir n'attend plus l'atlas quand il y a des favorites
+  - Mise au point : aperçu flou en attendant la photo nette, souvenir suivant chargé d'avance
+- Photothèque : dossiers en petites tuiles au-dessus des photos
+  - Quand des photos s'affichent, les dossiers passent en petites tuiles, trois rangées entières au plus, puis « + N autres » qui les montre tous.
+  - Les boutons − et + règlent aussi la largeur des tuiles.
+  - Fermer une photo ouverte en grand ramène au même endroit, dossiers dépliés compris.
+  - Afficher toutes les photos d'un dossier ne replie plus la navigation.
+  - Sur téléphone, « Parcourir » ouvre l'arborescence en pleine page.
+
 ## 0.3.5 · 2026-12-22
 
 #### Modifié
