@@ -1,8 +1,8 @@
 {
  "name": "PicAtlas",
- "version": "0.3.6",
- "commit": "4d3752c",
- "built": "2026-12-23",
+ "version": "0.4.0",
+ "commit": "a1dbb60",
+ "built": "2026-12-28",
  "signed": false,
  "requirements": {
   "windows": "Windows 10 ou 11, 64 bits ; WebView2 (présent sur Windows 11)",
@@ -12,49 +12,31 @@
  },
  "files": [
   {
-   "name": "PicAtlas-0.3.6-windows-x64-setup.exe",
+   "name": "PicAtlas-0.4.0-windows-x64-setup.exe",
    "target": "windows",
    "os": "windows",
    "arch": "x64",
    "kind": "installer",
-   "size": 397471597,
-   "sha256": "01c34a5b302613f32a4bff70abcda42eff3055e549828ab8f4cb0f7a4214dc68"
+   "size": 398316966,
+   "sha256": "130125adae5eeb23f969dc9cff7e2609bac284773286bb613afbcf8d52a9f41f"
   },
   {
-   "name": "PicAtlas-0.3.6-linux-x86_64.AppImage",
-   "target": "linux",
-   "os": "linux",
-   "arch": "x86_64",
-   "kind": "appimage",
-   "size": 669125112,
-   "sha256": "eb9d960ac9517a40aec8776a6abd3f37b8d5187f7c1bd3ef01f7a0b73f965fc4"
-  },
-  {
-   "name": "PicAtlas-0.3.6-linux-x86_64.tar.gz",
-   "target": "linux",
-   "os": "linux",
-   "arch": "x86_64",
-   "kind": "archive",
-   "size": 795112892,
-   "sha256": "75a145aec5e287f13336e11d486b58d46b12a4c4a98affbf193335e197f3717e"
-  },
-  {
-   "name": "picatlas-0.3.6-docker-compose.zip",
+   "name": "picatlas-0.4.0-docker-compose.zip",
    "target": "docker",
    "os": "linux",
    "arch": "any",
    "kind": "compose",
    "size": 3795,
-   "sha256": "87254e31cfcc5ab01457a720fc5754e454be5429f528381950ac48b9d58c19fc"
+   "sha256": "37d51774b4b60bb32320bec31a9948e367bbf36b5d828fa28c39e8dbcc343844"
   },
   {
-   "name": "picatlas-0.3.6-homeassistant.zip",
+   "name": "picatlas-0.4.0-homeassistant.zip",
    "target": "homeassistant",
    "os": "linux",
    "arch": "any",
    "kind": "addon",
-   "size": 122034,
-   "sha256": "bbec3450bcc61e02fdeb1b74c198eff014381c259de06aba20a320118da5d0e6"
+   "size": 123099,
+   "sha256": "d81632fc3a2e696a90cc86db368a3884ea27ad901eac14220dbf79f7f7c793e0"
   }
  ]
 }
