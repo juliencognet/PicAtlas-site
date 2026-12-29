@@ -7,6 +7,14 @@ title: Notes de version
 
 <div class="notes-page">
 
+## 0.4.1 · 2026-12-29
+
+PicAtlas occupe mieux l'écran de l'iPhone dans l'application Home Assistant.
+
+#### Corrigé
+
+- Home Assistant sur iPhone : la barre du haut et celle du bas ne laissent plus de bande vide. PicAtlas réservait une seconde fois la place de l'encoche et de la barre d'accueil, que Home Assistant réserve déjà.
+
 ## 0.4.0 · 2026-12-28
 
 PicAtlas se regarde maintenant sur téléphone, vos étapes s'ouvrent sur une introduction en plein écran, et le Ménage vous guide un choix à la fois.
